@@ -2591,7 +2591,7 @@ a[href^="mailto:"]:not(.navbar__phone):hover {
 /* Mobile */
 
 /* --- Mobile/Hamburger transition for Navbar --- */
-@media (max-width: 1400px) {
+@media (max-width: 1440px) {
 
     .navbar__nav,
     .navbar__phone {
@@ -5172,15 +5172,15 @@ body:is(.service-kpp-page, .service-akpp-page, .service-mkpp-page) .gb-section-a
     .stats-strip {
         grid-template-columns: repeat(4, 1fr);
     }
-    
+
     .stats-strip__item {
         padding: var(--space-lg) var(--space-md);
     }
-    
+
     .stats-strip__item:nth-child(3) {
         border-right: 1px solid var(--border-grid);
     }
-    
+
     .stats-strip__item--full {
         grid-column: auto;
         border-top: none;
@@ -6117,4 +6117,43 @@ body:is(.service-kpp-page, .service-akpp-page, .service-mkpp-page) .gb-section-a
     font-family: var(--font-mono);
     font-size: 0.75rem;
     overflow-wrap: anywhere;
+}
+
+/* Four language choices must stay inside the desktop header. */
+.lang-link { padding-inline: 8px; }
+@media (max-width: 640px) {
+    .mobile-menu__lang {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 16px;
+    }
+    .mobile-lang-link { min-height: 44px; }
+}
+@media (min-width: 1441px) and (max-width: 1599px) {
+    html[lang="fi"] .navbar__phone { display: none; }
+}
+html[lang="fi"] :is(h1, h2, h3, .listing-card__title) {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    max-width: 100%;
+}
+html[lang="fi"] .listing-card__title { flex: 1; }
+html[lang="fi"] main .btn {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+html[lang="fi"] main .btn .arrow { flex-shrink: 0; }
+html[lang="fi"] body :is(.gb-cta-block, .gb-cta, .gb-crosslinks, .sd-cta, .sd-content, .gb-content) .btn {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+html[lang="fi"] .sd-cta__inner > * { min-width: 0; }
+.review-translation {
+    display: block;
+    color: var(--text-dimmed);
+    font-size: 0.75rem;
+    margin-block: 0.5rem;
 }

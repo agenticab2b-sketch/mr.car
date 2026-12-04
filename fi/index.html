@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+
+<html lang="fi">
+<head>
+<meta charset="utf-8"/>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- Global Noindex for Non-Canonical Hosts -->
+<script>
+        (function () {
+            var host = window.location.hostname;
+            if (host !== 'www.mrcar.ee' && host !== 'mrcar.ee' && !host.includes('localhost') && !host.includes('127.0.0.1')) {
+                var meta = document.createElement('meta');
+                meta.name = 'robots';
+                meta.content = 'noindex, nofollow';
+                document.head.appendChild(meta);
+            }
+        })();
+    </script>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Mr.Car-autokorjaamo Tallinnassa. Diagnostiikka, rengastyöt, huolto sekä moottorin ja vaihteiston korjaus. Rehelliset hinnat ja takuu. Kopli 82a." name="description"/>
+<title>Autokorjaamo Tallinnassa | Mr.Car huolto ja diagnostiikka</title>
+<!-- Preload LCP Image -->
+<link as="image" fetchpriority="high" href="/pics/hero-mobile.webp" media="(max-width: 767px)" rel="preload"/>
+<link as="image" fetchpriority="high" href="/pics/hero-desktop.webp" media="(min-width: 768px)" rel="preload"/>
+<!-- Font Loading -->
+<link as="font" crossorigin="" href="/fonts/Inter-Black.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="/fonts/Inter-Regular.woff2" rel="preload" type="font/woff2"/>
+<!-- Critical CSS -->
+<style>
+        @font-face {
+            font-family: 'Inter Fallback';
+            src: local('Arial');
+            size-adjust: 107%;
+            ascent-override: 90%;
+            descent-override: 22%;
+            line-gap-override: 0%;
+        }
+
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url('/fonts/Inter-Regular.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 900;
+            font-display: block;
+            src: url('/fonts/Inter-Black.woff2') format('woff2');
+        }
+
+        :root {
+            --bg-main: #111625;
+            --text-main: #ffffff;
+            --container-padding: 16px;
+            --border-grid: #36415a;
+        }
+
+        @media (min-width: 768px) {
+            :root {
+                --container-padding: 32px;
+            }
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Inter', 'Inter Fallback', sans-serif;
+            margin: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .navbar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 0;
+            z-index: 1000;
+            background: rgba(17, 22, 37, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-grid);
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 var(--container-padding);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            min-height: 100vh;
+            border-bottom: 1px solid var(--border-grid);
+            overflow: hidden;
+            background: #1a2133;
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr 1fr;
+                min-height: 100vh;
+            }
+        }
+
+        .hero__image {
+            position: relative;
+            background: #1a2133;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .hero__image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero__image video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.6s ease-in;
+        }
+
+        .hero__content {
+            padding: 48px var(--container-padding);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .h1,
+        h1 {
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.05;
+            margin: 0;
+        }
+    </style>
+<!-- Resource Hints for Performance -->
+<link href="https://www.googletagmanager.com" rel="preconnect"/>
+<link href="https://www.googletagmanager.com" rel="dns-prefetch"/>
+<!-- Balanced Deferred GTM -->
+<script>
+        window.dataLayer = window.dataLayer || [];
+
+        function loadGTM() {
+            if (window.gtmLoaded) return;
+            window.gtmLoaded = true;
+
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || [];
+                w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+                var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s),
+                    dl = l != 'dataLayer' ? '&l=' + l : '';
+                j.async = true;
+                j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+                f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-W48VVTPC');
+        }
+
+        function scheduleGTM() {
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(loadGTM, { timeout: 2000 });
+            } else {
+                setTimeout(loadGTM, 1500);
+            }
+        }
+
+        if (window.innerWidth <= 768) {
+            window.addEventListener('load', scheduleGTM);
+        } else {
+            window.addEventListener('DOMContentLoaded', function () {
+                setTimeout(scheduleGTM, 800);
+            });
+        }
+    </script>
+<!-- Canonical & hreflang -->
+<link href="https://www.mrcar.ee/fi" rel="canonical"/>
+  <link rel="alternate" hreflang="et" href="https://www.mrcar.ee/">
+  <link rel="alternate" hreflang="ru" href="https://www.mrcar.ee/ru">
+  <link rel="alternate" hreflang="en" href="https://www.mrcar.ee/en">
+  <link rel="alternate" hreflang="fi" href="https://www.mrcar.ee/fi">
+  <link rel="alternate" hreflang="x-default" href="https://www.mrcar.ee/">
+<!-- Open Graph -->
+<meta content="business.business" property="og:type"/>
+<meta content="Autokorjaus Tallinnassa – Mr.Car | Diagnostiikka, renkaat ja huolto" property="og:title"/>
+<meta content="Ammattitaitoinen autokorjaamo Tallinnassa. Takuu kaikille töille, avoimet hinnat ja nopea palvelu. Kopli 82a. ☎ +372 5646 1210" property="og:description"/>
+<meta content="https://www.mrcar.ee/fi" id="ogUrl" property="og:url"/>
+<meta content="https://www.mrcar.ee/og/ru.jpg" property="og:image"/>
+<meta content="fi_FI" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<script>(function () {
+            var origin = 'https://www.mrcar.ee';
+            document.getElementById('ogUrl').setAttribute('content', origin + window.location.pathname);
+        })();
+    </script>
+<!-- Twitter Card -->
+<meta content="Autokorjaus Tallinnassa – Mr.Car | Diagnostiikka, renkaat ja huolto" name="twitter:title"/>
+<meta content="Ammattitaitoinen autokorjaamo Tallinnassa. Takuu kaikille töille, avoimet hinnat ja nopea palvelu. Kopli 82a. ☎ +372 5646 1210" name="twitter:description"/>
+<meta content="https://www.mrcar.ee/og/ru.jpg" name="twitter:image"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AutoRepair",
+      "name": "Mr.Car-autokorjaamo",
+      "url": "https://www.mrcar.ee/",
+      "telephone": "+372 5646 1210",
+      "email": "info@mrcar.ee",
+      "description": "Ammattitaitoinen autokorjaamo Tallinnassa. Diagnostiikka, rengastyöt, moottori-, vaihteisto- ja alustakorjaukset sekä ilmastointihuolto.",
+      "image": "https://www.mrcar.ee/og/ru.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Kopli 82a",
+        "addressLocality": "Tallinn",
+        "postalCode": "10412",
+        "addressCountry": "EE"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 59.45,
+        "longitude": 24.7
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "priceRange": "€€",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "103",
+        "bestRating": "5"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Autokorjaamon palvelut",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Yleinen autokorjaus"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Autodiagnostiikka"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Rengastyöt ja renkaanvaihto"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Jarrujärjestelmien huolto ja korjaus"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Moottorin korjaus"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Vaihteiston korjaus"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ilmastointihuolto"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Öljynvaihto"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Pakoputket ja hitsaustyöt"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Webaston korjaus"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Auton ostotarkastus"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kuinka kauan auton korjaus kestää Mr.Carilla?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Useimmat huolto- ja korjaustyöt valmistuvat samana päivänä. Vaativat työt, kuten moottorin tai vaihteiston peruskorjaus, voivat kestää 2–5 työpäivää. Tarkka aikataulu kerrotaan diagnostiikan jälkeen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Myöntääkö Mr.Car takuun tehdyille töille?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kyllä, myönnämme takuun kaikille tehdyille töille. Käytämme vain laadukkaita alkuperäisosia tai luotettavia tarvikeosia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mitä auton korjaus maksaa Mr.Carilla?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Öljyn ja öljynsuodattimen vaihtotyö 50 €, vikakoodien luku ja poisto 25 €, vianetsintä alkaen 50 € ja rengastyöt alkaen 20 € / pyörä. Tarkan hinnan laskemme auton tarkastuksen jälkeen. Työtuntihinta alkaen 45 €."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Missä Mr.Car-autokorjaamo sijaitsee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Osoitteemme on Kopli 82a, Tallinn. Koplin kaupunginosasta on vain muutaman minuutin matka keskustaan. Olemme avoinna maanantaista perjantaihin klo 09:00–18:00."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mitä automerkkejä Mr.Car korjaa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Korjaamme kaikkia automerkkejä, kuten Volkswagen, Audi, BMW, Mercedes-Benz, Toyota, Volvo, Ford, Škoda, Peugeot ja Renault."
+          }
+        }
+      ],
+      "inLanguage": "fi"
+    }
+  ]
+}
+  </script>
+<link href="/style.css?v=84b2d707024a" rel="stylesheet"/><!-- Favicons -->
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<link href="/favicon.ico" rel="shortcut icon"/>
+<script defer="" src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+</head>
+<body><!-- Google Tag Manager (noscript) --><noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-W48VVTPC" style="display:none;visibility:hidden" width="0"></iframe></noscript><!-- End Google Tag Manager (noscript) --><!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <a href="/fi" class="navbar__logo">Mr.Car</a>
+    <nav class="navbar__nav">
+      <div class="navbar__item has-dropdown">
+        <a href="/fi/palvelut" class="navbar__link">[01] Palvelut</a>
+        <div class="mega-menu" id="megaMenuDesktop">
+          <a href="/fi/palvelut/autokorjaus" class="mega-menu__item">
+              <iconify-icon icon="mdi:wrench" width="20" height="20" aria-hidden="true"></iconify-icon>
+              <span>Yleinen autokorjaus</span>
+            </a>
+            <div class="mega-menu__group">
+              <a href="/fi/palvelut/autohuolto" class="mega-menu__item mega-menu__item--has-submenu">
+                <iconify-icon icon="mdi:car-cog" width="20" height="20" aria-hidden="true"></iconify-icon>
+                <span>Autohuolto</span>
+                <iconify-icon icon="mdi:chevron-right" width="18" height="18" class="mega-menu__submenu-arrow" aria-hidden="true"></iconify-icon>
+              </a>
+              <div class="mega-menu__submenu">
+                <a href="/fi/palvelut/oljynvaihto" class="mega-menu__subitem">Öljyn ja suodattimien vaihto</a>
+              </div>
+            </div>
+            <a href="/fi/palvelut/autodiagnostiikka" class="mega-menu__item">
+              <iconify-icon icon="mdi:car-search" width="20" height="20" aria-hidden="true"></iconify-icon>
+              <span>Diagnostiikka</span>
+            </a>
+            <div class="mega-menu__group">
+              <a href="/fi/palvelut/moottorin-korjaus" class="mega-menu__item mega-menu__item--has-submenu">
+                <iconify-icon icon="mdi:engine" width="20" height="20" aria-hidden="true"></iconify-icon>
+                <span>Moottori</span>
+                <iconify-icon icon="mdi:chevron-right" width="18" height="18" class="mega-menu__submenu-arrow" aria-hidden="true"></iconify-icon>
+              </a>
+              <div class="mega-menu__submenu">
+                <a href="/fi/palvelut/jakohihnan-ja-jakoketjun-vaihto" class="mega-menu__subitem">Jakohihna ja jakoketju</a>
+              </div>
+            </div>
+            <div class="mega-menu__group">
+              <a href="/fi/palvelut/vaihteiston-korjaus" class="mega-menu__item mega-menu__item--has-submenu">
+                <iconify-icon icon="mdi:car-shift-pattern" width="20" height="20" aria-hidden="true"></iconify-icon>
+                <span>Vaihteisto</span>
+                <iconify-icon icon="mdi:chevron-right" width="18" height="18" class="mega-menu__submenu-arrow" aria-hidden="true"></iconify-icon>
+              </a>
+              <div class="mega-menu__submenu">
+                <a href="/fi/palvelut/automaattivaihteiston-korjaus" class="mega-menu__subitem">Automaattivaihteistot</a>
+                <a href="/fi/palvelut/manuaalivaihteiston-korjaus" class="mega-menu__subitem">Manuaalivaihteistot</a>
+              </div>
+            </div>
+            <div class="mega-menu__group">
+              <a href="/fi/palvelut/jarruhuolto" class="mega-menu__item mega-menu__item--has-submenu">
+                <iconify-icon icon="mdi:car-brake-alert" width="20" height="20" aria-hidden="true"></iconify-icon>
+                <span>Jarrut</span>
+                <iconify-icon icon="mdi:chevron-right" width="18" height="18" class="mega-menu__submenu-arrow" aria-hidden="true"></iconify-icon>
+              </a>
+              <div class="mega-menu__submenu">
+                <a href="/fi/palvelut/levyjarrujen-korjaus" class="mega-menu__subitem">Levyjarrut</a>
+                <a href="/fi/palvelut/rumpujarrujen-korjaus" class="mega-menu__subitem">Rumpujarrut</a>
+              </div>
+            </div>
+            <a href="/fi/palvelut/alustan-korjaus" class="mega-menu__item">
+              <iconify-icon icon="mdi:car-lifted-pickup" width="20" height="20" aria-hidden="true"></iconify-icon>
+              <span>Jousitus</span>
+            </a>
+            <a href="/fi/palvelut/autosahkotyot" class="mega-menu__item">
+              <iconify-icon icon="mdi:lightning-bolt" width="20" height="20" aria-hidden="true"></iconify-icon>
+              <span>Autosähkötyöt</span>
+            </a>
+            <a href="/fi/palvelut/ilmastointihuolto" class="mega-menu__item">
+              <iconify-icon icon="mdi:snowflake" width="20" height="20" aria-hidden="true"></iconify-icon>
+              <span>Ilmastointi</span>
+            </a>
+            <div class="mega-menu__group">
+              <a href="/fi/palvelut/webasto-korjaus" class="mega-menu__item mega-menu__item--has-submenu">
+                <iconify-icon icon="mdi:radiator" width="20" height="20" aria-hidden="true"></iconify-icon>
+                <span>Webasto</span>
+                <iconify-icon icon="mdi:chevron-right" width="18" height="18" class="mega-menu__submenu-arrow" aria-hidden="true"></iconify-icon>
+              </a>
+              <div class="mega-menu__submenu">
+                <a href="/fi/palvelut/webasto-oireet-ja-vikakoodit" class="mega-menu__subitem">Webaston oireet ja vikakoodit</a>
+              </div>
+            </div>
+            <a href="/fi/palvelut/ostotarkastus" class="mega-menu__item">
+              <iconify-icon icon="mdi:file-search-outline" width="20" height="20" aria-hidden="true"></iconify-icon>
+              <span>Auton ostotarkastus</span>
+            </a>
+            <a href="/fi/palvelut/rengaspalvelut" class="mega-menu__item">
+              <iconify-icon icon="mdi:tire" width="20" height="20" aria-hidden="true"></iconify-icon>
+              <span>Rengastyöt</span>
+            </a>
+            <a href="/fi/palvelut/pakoputken-korjaus" class="mega-menu__item">
+              <iconify-icon icon="mdi:fire" width="20" height="20" aria-hidden="true"></iconify-icon>
+              <span>Pakoputki</span>
+            </a>
+            <a href="/fi/palvelut/hitsaustyot" class="mega-menu__item">
+              <iconify-icon icon="mdi:hammer-wrench" width="20" height="20" aria-hidden="true"></iconify-icon>
+              <span>Metalli- ja hitsaustyöt</span>
+            </a>
+        </div>
+      </div>
+      <a href="/fi/meista" class="navbar__link">[02] Tietoa meistä</a>
+      <a href="/fi/hinnasto" class="navbar__link">[03] Hinnasto</a>
+      <a href="/fi/yhteystiedot" class="navbar__link">[04] Yhteystiedot</a>
+      <a href="/fi/galleria" class="navbar__link">[05] Galleria</a>
+      <a href="tel:+37256461210" class="navbar__phone" aria-label="Asiakaspalvelu: +372 5646 1210">+372 5646 1210</a>
+    </nav>
+    <div class="navbar__cta">
+      <a href="/fi/yhteystiedot" class="btn btn-primary">Lähetä pyyntö</a>
+    </div>
+    <button class="navbar__burger" id="burgerBtn" aria-label="Avaa valikko">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="navbar__lang desktop-only">
+      <a href="/" class="lang-link" title="Eesti keel"><iconify-icon icon="circle-flags:ee" width="24" height="24"></iconify-icon><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Eesti keel</span></a>
+            <a href="/ru" class="lang-link" title="Русский"><iconify-icon icon="circle-flags:ru" width="24" height="24"></iconify-icon><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Русский</span></a>
+            <a href="/en" class="lang-link" title="English"><iconify-icon icon="circle-flags:en" width="24" height="24"></iconify-icon><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">English</span></a>
+            <a href="/fi" class="lang-link active" title="Suomi"><iconify-icon icon="circle-flags:fi" width="24" height="24"></iconify-icon><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Suomi</span></a>
+    </div>
+  </header>
+<!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobiilivalikko">
+    <button class="mobile-menu__close" id="closeMenu" aria-label="Sulje valikko">&times;</button>
+    <nav aria-label="Mobiilivalikko">
+      <a href="/fi/palvelut" class="mobile-menu__link" onclick="toggleMobileMegaMenu(event)">
+        Palvelut
+        <iconify-icon icon="mdi:chevron-down" class="mobile-menu__toggle-icon" width="24" height="24"></iconify-icon>
+      </a>
+      <div class="mobile-mega-menu" id="mobileMegaMenu">
+        <a href="/fi/palvelut/autokorjaus" class="mobile-mega-menu__item" onclick="closeMobileMenu()">
+              <iconify-icon icon="mdi:wrench" aria-hidden="true"></iconify-icon>
+              <span>Yleinen autokorjaus</span>
+            </a>
+            <div class="mobile-mega-menu__group">
+              <a href="/fi/palvelut/autohuolto" class="mobile-mega-menu__item" onclick="closeMobileMenu()">
+                <iconify-icon icon="mdi:car-cog" aria-hidden="true"></iconify-icon>
+                <span>Autohuolto</span>
+              </a>
+              <a href="/fi/palvelut/oljynvaihto" class="mobile-mega-menu__subitem" onclick="closeMobileMenu()">
+                <span>Öljyn ja suodattimien vaihto</span>
+              </a>
+            </div>
+            <a href="/fi/palvelut/autodiagnostiikka" class="mobile-mega-menu__item" onclick="closeMobileMenu()">
+              <iconify-icon icon="mdi:car-search" aria-hidden="true"></iconify-icon>
+              <span>Diagnostiikka</span>
+            </a>
+            <div class="mobile-mega-menu__group">
+              <a href="/fi/palvelut/moottorin-korjaus" class="mobile-mega-menu__item" onclick="closeMobileMenu()">
+                <iconify-icon icon="mdi:engine" aria-hidden="true"></iconify-icon>
+                <span>Moottori</span>
+              </a>
+              <a href="/fi/palvelut/jakohihnan-ja-jakoketjun-vaihto" class="mobile-mega-menu__subitem" onclick="closeMobileMenu()">
+                <span>Jakohihna ja jakoketju</span>
+              </a>
+            </div>
+            <div class="mobile-mega-menu__group">
+              <a href="/fi/palvelut/vaihteiston-korjaus" class="mobile-mega-menu__item" onclick="closeMobileMenu()">
+                <iconify-icon icon="mdi:car-shift-pattern" aria-hidden="true"></iconify-icon>
+                <span>Vaihteisto</span>
+              </a>
+              <a href="/fi/palvelut/automaattivaihteiston-korjaus" class="mobile-mega-menu__subitem" onclick="closeMobileMenu()">
+                <span>Automaattivaihteistot</span>
+              </a>
+              <a href="/fi/palvelut/manuaalivaihteiston-korjaus" class="mobile-mega-menu__subitem" onclick="closeMobileMenu()">
+                <span>Manuaalivaihteistot</span>
+              </a>
+            </div>
+            <div class="mobile-mega-menu__group">
+              <a href="/fi/palvelut/jarruhuolto" class="mobile-mega-menu__item" onclick="closeMobileMenu()">
+                <iconify-icon icon="mdi:car-brake-alert" aria-hidden="true"></iconify-icon>
+                <span>Jarrut</span>
+              </a>
+              <a href="/fi/palvelut/levyjarrujen-korjaus" class="mobile-mega-menu__subitem" onclick="closeMobileMenu()">
+                <span>Levyjarrut</span>
+              </a>
+              <a href="/fi/palvelut/rumpujarrujen-korjaus" class="mobile-mega-menu__subitem" onclick="closeMobileMenu()">
+                <span>Rumpujarrut</span>
+              </a>
+            </div>
+            <a href="/fi/palvelut/alustan-korjaus" class="mobile-mega-menu__item" onclick="closeMobileMenu()">
+              <iconify-icon icon="mdi:car-lifted-pickup" aria-hidden="true"></iconify-icon>
+              <span>Jousitus</span>
+            </a>
+            <a href="/fi/palvelut/autosahkotyot" class="mobile-mega-menu__item" onclick="closeMobileMenu()">
+              <iconify-icon icon="mdi:lightning-bolt" aria-hidden="true"></iconify-icon>
+              <span>Autosähkötyöt</span>
+            </a>
+            <a href="/fi/palvelut/ilmastointihuolto" class="mobile-mega-menu__item" onclick="closeMobileMenu()">
+              <iconify-icon icon="mdi:snowflake" aria-hidden="true"></iconify-icon>
+              <span>Ilmastointi</span>
+            </a>
+            <div class="mobile-mega-menu__group">
+              <a href="/fi/palvelut/webasto-korjaus" class="mobile-mega-menu__item" onclick="closeMobileMenu()">
+                <iconify-icon icon="mdi:radiator" aria-hidden="true"></iconify-icon>
+                <span>Webasto</span>
+              </a>
+              <a href="/fi/palvelut/webasto-oireet-ja-vikakoodit" class="mobile-mega-menu__subitem" onclick="closeMobileMenu()">
+                <span>Webaston oireet ja vikakoodit</span>
+              </a>
+            </div>
+            <a href="/fi/palvelut/ostotarkastus" class="mobile-mega-menu__item" onclick="closeMobileMenu()">
+              <iconify-icon icon="mdi:file-search-outline" aria-hidden="true"></iconify-icon>
+              <span>Auton ostotarkastus</span>
+            </a>
+            <a href="/fi/palvelut/rengaspalvelut" class="mobile-mega-menu__item" onclick="closeMobileMenu()">
+              <iconify-icon icon="mdi:tire" aria-hidden="true"></iconify-icon>
+              <span>Rengastyöt</span>
+            </a>
+            <a href="/fi/palvelut/pakoputken-korjaus" class="mobile-mega-menu__item" onclick="closeMobileMenu()">
+              <iconify-icon icon="mdi:fire" aria-hidden="true"></iconify-icon>
+              <span>Pakoputki</span>
+            </a>
+            <a href="/fi/palvelut/hitsaustyot" class="mobile-mega-menu__item" onclick="closeMobileMenu()">
+              <iconify-icon icon="mdi:hammer-wrench" aria-hidden="true"></iconify-icon>
+              <span>Metalli- ja hitsaustyöt</span>
+            </a>
+      </div>
+      <a href="/fi/meista" class="mobile-menu__link" onclick="closeMobileMenu()">Tietoa meistä</a>
+      <a href="/fi/hinnasto" class="mobile-menu__link" onclick="closeMobileMenu()">Hinnasto</a>
+      <a href="/fi/yhteystiedot" class="mobile-menu__link" onclick="closeMobileMenu()">Yhteystiedot</a>
+      <a href="/fi/galleria" class="mobile-menu__link" onclick="closeMobileMenu()">Galleria</a>
+    </nav>
+    <a href="tel:+37256461210" class="mobile-menu__link mobile-menu__phone" onclick="closeMobileMenu()" aria-label="Asiakaspalvelu: +372 5646 1210">+372 5646 1210</a>
+    <div class="mobile-menu__lang">
+      <a href="/" class="mobile-lang-link"><iconify-icon icon="circle-flags:ee" width="32" height="32"></iconify-icon><span>Eesti keel</span></a>
+            <a href="/ru" class="mobile-lang-link"><iconify-icon icon="circle-flags:ru" width="32" height="32"></iconify-icon><span>Русский</span></a>
+            <a href="/en" class="mobile-lang-link"><iconify-icon icon="circle-flags:en" width="32" height="32"></iconify-icon><span>English</span></a>
+            <a href="/fi" class="mobile-lang-link active"><iconify-icon icon="circle-flags:fi" width="32" height="32"></iconify-icon><span>Suomi</span></a>
+    </div>
+  </div><!--========================================2. HERO========================================-->
+<section class="hero" id="hero">
+<div class="hero__image">
+<!-- LCP Image — instant base layer, matches preload in <head> -->
+<picture>
+<source media="(min-width: 768px)" srcset="/pics/hero-desktop.webp"/>
+<img alt="Mr.Car-autokorjaamo Tallinnassa – asentaja työssään" fetchpriority="high" height="540" src="/pics/hero-mobile.webp" width="720"/>
+</picture>
+<!-- Video overlay — fades in when ready, no blocking -->
+<video aria-label="Lähikuva asentajasta kiristämässä pulttia räikkäavaimella auton moottoritilassa" id="heroVideo" loop="" muted="" oncanplay="this.style.opacity=1" playsinline="" poster="/pics/hero-mobile.webp" preload="none" title="Asentaja työskentelee auton moottoritilassa">
+<!-- sources load via JS purely to save LCP bandwidth -->
+</video>
+</div>
+<div class="hero__content reveal">
+<div class="hero__status" id="serviceStatus"><span class="hero__status-dot"></span><span class="hero__status-label">Korjaamo on:</span><span class="hero__status-state" id="statusState">Avoinna</span><span class="hero__status-sep">│</span><span class="hero__status-countdown" id="statusCountdown"><span class="countdown__block"><span class="countdown__num" id="cdHours">00</span><span class="countdown__unit">h</span></span><span class="countdown__sep">:</span><span class="countdown__block"><span class="countdown__num" id="cdMinutes">00</span><span class="countdown__unit">min</span></span><span class="countdown__sep">:</span><span class="countdown__block"><span class="countdown__num" id="cdSeconds">00</span><span class="countdown__unit">s</span></span></span></div>
+<nav aria-label="Breadcrumb" style="margin-top: var(--space-md); margin-bottom: var(--space-md);">
+<ol class="breadcrumbs" itemscope="" itemtype="https://schema.org/BreadcrumbList">
+<li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem"><span itemprop="name">Etusivu</span> <meta content="1" itemprop="position"/></li>
+</ol>
+</nav>
+<h1 class="hero__title">Mr.Car <br/>autokorjaamo Tallinnassa</h1><span class="hero__underline"></span>
+<p class="hero__description body-text">Mr.Car on ammattitaitoinen autokorjaamo. Korjaamme autosi luotettavasti, laadukkaasti ja ajallaan. Autosi on hyvissä käsissä.</p>
+<div class="hero__actions"><span class="hero__address">/// Kopli 82a, 10412 Tallinn</span>
+<a class="hero__cta-row" href="/fi/yhteystiedot"><span class="hero__cta-text">Pyydä korjausaikaa</span><span class="hero__cta-arrow">↘</span></a>
+</div>
+</div>
+</section><!--========================================3. BRANDS MARQUEE========================================-->
+<div class="brands-marquee brands-marquee--home">
+<div class="brands-marquee__inner">
+<div class="brands-marquee__track">
+<div aria-label="BMW" class="brands-marquee__item"><iconify-icon icon="simple-icons:bmw"></iconify-icon></div>
+<div aria-label="Audi" class="brands-marquee__item"><iconify-icon icon="simple-icons:audi"></iconify-icon></div>
+<div aria-label="VW" class="brands-marquee__item"><iconify-icon icon="simple-icons:volkswagen"></iconify-icon></div>
+<div aria-label="Mercedes" class="brands-marquee__item"><iconify-icon icon="simple-icons:mercedes"></iconify-icon></div>
+<div aria-label="Volvo" class="brands-marquee__item"><iconify-icon icon="simple-icons:volvo"></iconify-icon></div>
+<div aria-label="Toyota" class="brands-marquee__item"><iconify-icon icon="simple-icons:toyota"></iconify-icon></div>
+<div aria-label="Honda" class="brands-marquee__item"><iconify-icon icon="simple-icons:honda"></iconify-icon></div>
+<div aria-label="Škoda" class="brands-marquee__item"><iconify-icon icon="simple-icons:skoda"></iconify-icon></div>
+<div aria-label="Land Rover" class="brands-marquee__item"><iconify-icon icon="simple-icons:landrover"></iconify-icon></div>
+<div aria-label="Ford" class="brands-marquee__item"><iconify-icon icon="simple-icons:ford"></iconify-icon></div>
+<div aria-label="Nissan" class="brands-marquee__item"><iconify-icon icon="simple-icons:nissan"></iconify-icon></div>
+<div aria-label="Kia" class="brands-marquee__item"><iconify-icon icon="simple-icons:kia"></iconify-icon></div>
+<div aria-label="Hyundai" class="brands-marquee__item"><iconify-icon icon="simple-icons:hyundai"></iconify-icon></div>
+<div aria-label="SEAT" class="brands-marquee__item"><iconify-icon icon="simple-icons:seat"></iconify-icon></div>
+<div aria-label="Peugeot" class="brands-marquee__item"><iconify-icon icon="simple-icons:peugeot"></iconify-icon></div>
+<div aria-label="Renault" class="brands-marquee__item"><iconify-icon icon="simple-icons:renault"></iconify-icon></div>
+</div>
+<div aria-hidden="true" class="brands-marquee__track">
+<div aria-label="BMW" class="brands-marquee__item"><iconify-icon icon="simple-icons:bmw"></iconify-icon></div>
+<div aria-label="Audi" class="brands-marquee__item"><iconify-icon icon="simple-icons:audi"></iconify-icon></div>
+<div aria-label="VW" class="brands-marquee__item"><iconify-icon icon="simple-icons:volkswagen"></iconify-icon></div>
+<div aria-label="Mercedes" class="brands-marquee__item"><iconify-icon icon="simple-icons:mercedes"></iconify-icon></div>
+<div aria-label="Volvo" class="brands-marquee__item"><iconify-icon icon="simple-icons:volvo"></iconify-icon></div>
+<div aria-label="Toyota" class="brands-marquee__item"><iconify-icon icon="simple-icons:toyota"></iconify-icon></div>
+<div aria-label="Honda" class="brands-marquee__item"><iconify-icon icon="simple-icons:honda"></iconify-icon></div>
+<div aria-label="Škoda" class="brands-marquee__item"><iconify-icon icon="simple-icons:skoda"></iconify-icon></div>
+<div aria-label="Land Rover" class="brands-marquee__item"><iconify-icon icon="simple-icons:landrover"></iconify-icon></div>
+<div aria-label="Ford" class="brands-marquee__item"><iconify-icon icon="simple-icons:ford"></iconify-icon></div>
+<div aria-label="Nissan" class="brands-marquee__item"><iconify-icon icon="simple-icons:nissan"></iconify-icon></div>
+<div aria-label="Kia" class="brands-marquee__item"><iconify-icon icon="simple-icons:kia"></iconify-icon></div>
+<div aria-label="Hyundai" class="brands-marquee__item"><iconify-icon icon="simple-icons:hyundai"></iconify-icon></div>
+<div aria-label="SEAT" class="brands-marquee__item"><iconify-icon icon="simple-icons:seat"></iconify-icon></div>
+<div aria-label="Peugeot" class="brands-marquee__item"><iconify-icon icon="simple-icons:peugeot"></iconify-icon></div>
+<div aria-label="Renault" class="brands-marquee__item"><iconify-icon icon="simple-icons:renault"></iconify-icon></div>
+</div>
+</div>
+</div>
+<!--========================================3.5 SEO INTRO========================================-->
+<section class="seo-intro" id="about">
+<div class="site-container reveal">
+<div class="seo-intro__grid">
+<div class="seo-intro__content">
+<div class="section-header">
+<span class="meta text-accent">/// Autokorjaus Tallinnassa</span>
+<h2>Ammattitaitoiset autokorjaukset ja huolto Tallinnassa</h2>
+</div>
+<p>Mr.Car on luotettava <strong>autokorjaamo Tallinnassa</strong>, Koplin kaupunginosassa vain muutaman minuutin päässä keskustasta. Kokeneet asentajamme tarjoavat kattavat palvelut: <a href="/fi/palvelut/autokorjaus">yleiset autokorjaukset</a>, <a href="/fi/palvelut/autodiagnostiikka">tietokonediagnostiikka</a>, <a href="/fi/palvelut/rengaspalvelut">rengastyöt ja renkaanvaihto</a>, <a href="/fi/palvelut/jarruhuolto">jarrujen huolto ja korjaus</a>, <a href="/fi/palvelut/moottorin-korjaus">moottorin peruskorjaus</a>, <a href="/fi/palvelut/vaihteiston-korjaus">vaihteistokorjaukset</a>, <a href="/fi/palvelut/ilmastointihuolto">ilmastointihuolto</a> ja paljon muuta.</p>
+<p>Käytämme nykyaikaisia diagnostiikkalaitteita ja tunnettujen valmistajien laadukkaita varaosia. Jokainen korjaus alkaa huolellisesta tarkastuksesta: selvitämme ongelman, annamme tarkan hinnan ja sovimme aikataulusta ennen työn aloittamista. <strong>Myönnämme takuun kaikille tehdyille töille.</strong></p>
+<p>Aiemmin meillä huollettujen autojen historia tallennetaan tietokantaan. Sen avulla voimme muistuttaa seuraavasta huollosta ajoissa. Tämä auttaa välttämään yllättäviä kalliita korjauksia ja pitämään auton erinomaisessa kunnossa.</p>
+<p>Mr.Car-autokorjaamo – <strong>rehelliset hinnat, nopea palvelu ja ammattitaitoinen työ</strong>. Pyydä korjausaikaa numerosta <a href="tel:+37256461210" aria-label="Asiakaspalvelu: +372 5646 1210">+372 5646 1210</a> tai <a href="/fi/yhteystiedot">lähetä pyyntö verkkosivulta</a>.</p>
+</div>
+<div class="seo-intro__image">
+<img alt="Mr.Car-autokorjaamo Tallinnassa" loading="lazy" src="/homepage_pics/mr-car-logo.avif"/>
+</div>
+</div>
+</div>
+</section>
+<!--========================================4. PARTNERS MARQUEE========================================-->
+<div aria-label="Yhteistyökumppanit" class="brands-marquee brands-marquee--partners">
+<div class="brands-marquee__inner">
+<div class="brands-marquee__track">
+<div aria-label="Forss" class="brands-marquee__item"><img alt="Forssin logo" class="brands-marquee__graphic" decoding="async" height="100" src="/images_ready/partner-logos/forss.png" width="309"/></div>
+<div aria-label="Laki Auto" class="brands-marquee__item"><img alt="Laki Auton logo" class="brands-marquee__graphic" decoding="async" height="365" src="/images_ready/partner-logos/laki-auto.png" width="2083"/></div>
+<div aria-label="Inter Cars" class="brands-marquee__item"><img alt="Inter Carsin logo" class="brands-marquee__graphic" decoding="async" height="346" src="/images_ready/partner-logos/inter-cars.png" width="1097"/></div>
+<div aria-label="Automaailm" class="brands-marquee__item"><img alt="Automaailmin logo" class="brands-marquee__graphic" decoding="async" height="40" src="/images_ready/partner-logos/automaailm.png" width="227"/></div>
+<div aria-label="Eoltas" class="brands-marquee__item"><img alt="Eoltasin logo" class="brands-marquee__graphic" decoding="async" height="284" src="/images_ready/partner-logos/eoltas.png" width="1279"/></div>
+<div aria-label="Hort Auto" class="brands-marquee__item"><img alt="Hort Auton logo" class="brands-marquee__graphic" decoding="async" height="562" src="/images_ready/partner-logos/hort-auto.png" width="1077"/></div>
+<div aria-label="MEKO" class="brands-marquee__item"><img alt="MEKOn logo" class="brands-marquee__graphic" decoding="async" height="98" src="/images_ready/partner-logos/meko.png" width="439"/></div>
+<div aria-label="AD Baltic" class="brands-marquee__item"><img alt="AD Balticin logo" class="brands-marquee__graphic" decoding="async" height="373" src="/images_ready/partner-logos/ad-baltic.png" width="1010"/></div>
+<div aria-label="Bolt" class="brands-marquee__item"><img alt="Boltin logo" class="brands-marquee__graphic" decoding="async" height="849" src="/images_ready/partner-logos/bolt.png" width="1447"/></div>
+</div>
+<div aria-hidden="true" class="brands-marquee__track">
+<div aria-label="Forss" class="brands-marquee__item"><img alt="Forssin logo" class="brands-marquee__graphic" decoding="async" height="100" src="/images_ready/partner-logos/forss.png" width="309"/></div>
+<div aria-label="Laki Auto" class="brands-marquee__item"><img alt="Laki Auton logo" class="brands-marquee__graphic" decoding="async" height="365" src="/images_ready/partner-logos/laki-auto.png" width="2083"/></div>
+<div aria-label="Inter Cars" class="brands-marquee__item"><img alt="Inter Carsin logo" class="brands-marquee__graphic" decoding="async" height="346" src="/images_ready/partner-logos/inter-cars.png" width="1097"/></div>
+<div aria-label="Automaailm" class="brands-marquee__item"><img alt="Automaailmin logo" class="brands-marquee__graphic" decoding="async" height="40" src="/images_ready/partner-logos/automaailm.png" width="227"/></div>
+<div aria-label="Eoltas" class="brands-marquee__item"><img alt="Eoltasin logo" class="brands-marquee__graphic" decoding="async" height="284" src="/images_ready/partner-logos/eoltas.png" width="1279"/></div>
+<div aria-label="Hort Auto" class="brands-marquee__item"><img alt="Hort Auton logo" class="brands-marquee__graphic" decoding="async" height="562" src="/images_ready/partner-logos/hort-auto.png" width="1077"/></div>
+<div aria-label="MEKO" class="brands-marquee__item"><img alt="MEKOn logo" class="brands-marquee__graphic" decoding="async" height="98" src="/images_ready/partner-logos/meko.png" width="439"/></div>
+<div aria-label="AD Baltic" class="brands-marquee__item"><img alt="AD Balticin logo" class="brands-marquee__graphic" decoding="async" height="373" src="/images_ready/partner-logos/ad-baltic.png" width="1010"/></div>
+<div aria-label="Bolt" class="brands-marquee__item"><img alt="Boltin logo" class="brands-marquee__graphic" decoding="async" height="849" src="/images_ready/partner-logos/bolt.png" width="1447"/></div>
+</div>
+</div>
+</div>
+<!--========================================5. SERVICES — FEATURED (3 Key Cards)========================================-->
+<section class="services-section" id="services">
+<div class="services-section__header site-container" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+<div class="section-header"><span class="meta text-accent">/// Laatulupaus</span>
+<h2>Täyden palvelun<br/>korjaamo</h2>
+</div>
+<div class="services__rating" id="google-rating" style="margin-bottom: 0;"></div>
+</div><!-- 3 Featured Cards -->
+<div class="services-grid site-container reveal">
+<div class="service-card service-card--centered">
+<div class="service-card__icon"><iconify-icon aria-hidden="true" height="28" icon="mdi:wrench" width="28"></iconify-icon></div>
+<h3 class="service-card__title">Kattavat korjaukset</h3>
+<p class="service-card__description">Moottorin, vaihteiston ja alustan peruskorjaukset. Hoidamme pienet viat ja vaativatkin tapaukset.</p>
+<div class="service-card__footer"><a class="btn-link" href="/fi/palvelut/autokorjaus">Lue lisää <span aria-hidden="true" class="arrow">→</span></a></div>
+</div>
+<div class="service-card service-card--featured service-card--centered">
+<div class="service-card__icon"><iconify-icon aria-hidden="true" height="28" icon="mdi:car-cog" width="28"></iconify-icon></div>
+<h3 class="service-card__title">Diagnostiikka</h3>
+<p class="service-card__description">Vikakoodien luku ja poisto 25 €. Tietyn vian syyn selvittäminen mittauksineen ja lisätarkastuksineen alkaen 50 €.</p>
+<div class="service-card__footer"><a class="btn-link" href="/fi/palvelut/autodiagnostiikka">Lue lisää <span aria-hidden="true" class="arrow">→</span></a></div>
+</div>
+<div class="service-card service-card--centered">
+<div class="service-card__icon"><iconify-icon aria-hidden="true" height="28" icon="mdi:shield-check" width="28"></iconify-icon></div>
+<h3 class="service-card__title">Takuu</h3>
+<p class="service-card__description">Myönnämme takuun kaikille töille. Käytämme vain laadukkaita alkuperäisosia tai luotettavien valmistajien tarvikeosia.</p>
+<div class="service-card__footer"><a class="btn-link" href="/fi/palvelut/autokorjaus">Lue lisää <span aria-hidden="true" class="arrow">→</span></a></div>
+</div>
+<div class="service-card service-card--centered">
+<div class="service-card__icon"><iconify-icon aria-hidden="true" height="28" icon="mdi:file-document-outline" width="28"></iconify-icon></div>
+<h3 class="service-card__title">Yleiset ehdot</h3>
+<p class="service-card__description">Tutustu autokorjaamomme yleisiin ehtoihin. Avoin toiminta ja selkeät säännöt työn jokaisessa vaiheessa.</p>
+<div class="service-card__footer"><a class="btn-link" href="/fi/ehdot">Lue lisää <span aria-hidden="true" class="arrow">→</span></a></div>
+</div>
+</div><!-- All 12 Services — Compact Grid -->
+<div class="services-all site-container">
+<div class="services-all__grid">
+                        <a href="/fi/palvelut/autokorjaus" class="services-all__item">
+                            <span class="services-all__number"><iconify-icon icon="mdi:wrench" width="24" height="24" aria-hidden="true"></iconify-icon></span>
+                            <span class="services-all__name">Yleinen autokorjaus</span>
+                            <span class="services-all__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="/fi/palvelut/autohuolto" class="services-all__item">
+                            <span class="services-all__number"><iconify-icon icon="mdi:car-cog" width="24" height="24" aria-hidden="true"></iconify-icon></span>
+                            <span class="services-all__name">Autohuolto</span>
+                            <span class="services-all__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="/fi/palvelut/autodiagnostiikka" class="services-all__item">
+                            <span class="services-all__number"><iconify-icon icon="mdi:car-search" width="24" height="24" aria-hidden="true"></iconify-icon></span>
+                            <span class="services-all__name">Diagnostiikka</span>
+                            <span class="services-all__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="/fi/palvelut/moottorin-korjaus" class="services-all__item">
+                            <span class="services-all__number"><iconify-icon icon="mdi:engine" width="24" height="24" aria-hidden="true"></iconify-icon></span>
+                            <span class="services-all__name">Moottori</span>
+                            <span class="services-all__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="/fi/palvelut/vaihteiston-korjaus" class="services-all__item">
+                            <span class="services-all__number"><iconify-icon icon="mdi:car-shift-pattern" width="24" height="24" aria-hidden="true"></iconify-icon></span>
+                            <span class="services-all__name">Vaihteisto</span>
+                            <span class="services-all__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="/fi/palvelut/jarruhuolto" class="services-all__item">
+                            <span class="services-all__number"><iconify-icon icon="mdi:car-brake-alert" width="24" height="24" aria-hidden="true"></iconify-icon></span>
+                            <span class="services-all__name">Jarrut</span>
+                            <span class="services-all__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="/fi/palvelut/alustan-korjaus" class="services-all__item">
+                            <span class="services-all__number"><iconify-icon icon="mdi:car-lifted-pickup" width="24" height="24" aria-hidden="true"></iconify-icon></span>
+                            <span class="services-all__name">Jousitus</span>
+                            <span class="services-all__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="/fi/palvelut/autosahkotyot" class="services-all__item">
+                            <span class="services-all__number"><iconify-icon icon="mdi:lightning-bolt" width="24" height="24" aria-hidden="true"></iconify-icon></span>
+                            <span class="services-all__name">Autosähkötyöt</span>
+                            <span class="services-all__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="/fi/palvelut/ilmastointihuolto" class="services-all__item">
+                            <span class="services-all__number"><iconify-icon icon="mdi:snowflake" width="24" height="24" aria-hidden="true"></iconify-icon></span>
+                            <span class="services-all__name">Ilmastointi</span>
+                            <span class="services-all__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="/fi/palvelut/webasto-korjaus" class="services-all__item">
+                            <span class="services-all__number"><iconify-icon icon="mdi:radiator" width="24" height="24" aria-hidden="true"></iconify-icon></span>
+                            <span class="services-all__name">Webasto</span>
+                            <span class="services-all__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="/fi/palvelut/ostotarkastus" class="services-all__item">
+                            <span class="services-all__number"><iconify-icon icon="mdi:file-search-outline" width="24" height="24" aria-hidden="true"></iconify-icon></span>
+                            <span class="services-all__name">Auton ostotarkastus</span>
+                            <span class="services-all__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="/fi/palvelut/rengaspalvelut" class="services-all__item">
+                            <span class="services-all__number"><iconify-icon icon="mdi:tire" width="24" height="24" aria-hidden="true"></iconify-icon></span>
+                            <span class="services-all__name">Rengastyöt</span>
+                            <span class="services-all__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="/fi/palvelut/pakoputken-korjaus" class="services-all__item">
+                            <span class="services-all__number"><iconify-icon icon="mdi:fire" width="24" height="24" aria-hidden="true"></iconify-icon></span>
+                            <span class="services-all__name">Pakoputki</span>
+                            <span class="services-all__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="/fi/palvelut/hitsaustyot" class="services-all__item">
+                            <span class="services-all__number"><iconify-icon icon="mdi:hammer-wrench" width="24" height="24" aria-hidden="true"></iconify-icon></span>
+                            <span class="services-all__name">Metalli- ja hitsaustyöt</span>
+                            <span class="services-all__arrow" aria-hidden="true">→</span>
+                        </a>
+                    </div>
+</div>
+</section><!--========================================7. GALLERY========================================-->
+<section class="gallery-section" id="gallery">
+<div class="gallery__header site-container reveal">
+<div class="section-header"><span class="meta">/// Työnäytteet</span>
+<h2>Töitämme</h2>
+</div><a class="gallery__index" href="/fi/galleria">Katso galleria</a>
+</div>
+<div class="gallery__images reveal">
+<div class="gallery__item"><img alt="Moottori Mr.Carin korjaamossa" loading="lazy" src="../homepage_pics/lowkey_portfolio_1_1771547397632.avif"/></div>
+<div class="gallery__item"><img alt="Autodiagnostiikka" loading="lazy" src="../homepage_pics/lowkey_portfolio_2_1771547415128.avif"/></div>
+<div class="gallery__item"><img alt="Mr.Car-autokorjaamon sisätilat" loading="lazy" src="../homepage_pics/lowkey_portfolio_3_1771547430620.avif"/></div>
+</div>
+</section><!--========================================9. PRICING TEASER========================================-->
+<section class="pricing-section" id="pricing">
+<div class="site-container">
+<div class="section-header"><span class="meta text-accent">/// Selkeät hinnat</span>
+<h2>Suosittuja palveluja</h2>
+</div>
+</div>
+
+            <div class="pricing-grid site-container reveal">
+                <div class="pricing-item">
+                    <span class="pricing-item__service">Moottoriöljyn ja öljynsuodattimen vaihto</span>
+                    <span class="pricing-item__price">50 €</span>
+                    <span class="pricing-item__note">Työ; öljy ja suodatin veloitetaan erikseen</span>
+                </div>
+                <div class="pricing-item">
+                    <span class="pricing-item__service">Webasto-diagnostiikka</span>
+                    <span class="pricing-item__price">alkaen 45 €</span>
+                    <span class="pricing-item__note">Tietokonediagnostiikka ja tekninen tarkastus</span>
+                </div>
+                <div class="pricing-item">
+                    <span class="pricing-item__service">Vikakoodien luku ja poisto</span>
+                    <span class="pricing-item__price">25 €</span>
+                    <span class="pricing-item__note">Kiinteä hinta</span>
+                </div>
+            </div>
+
+            <div class="pricing__cta-wrapper"><a class="btn btn-secondary" href="/fi/hinnasto">Koko hinnasto <iconify-icon aria-hidden="true" class="btn__icon" height="16" icon="mdi:arrow-top-right" width="16"></iconify-icon></a></div>
+</section>
+<section class="faq-section" id="faq">
+<div class="site-container">
+<div class="section-header">
+<span class="meta text-accent">/// Usein kysyttyä</span>
+<h2>Kysymyksiä ja vastauksia</h2>
+</div>
+<div class="faq-list reveal">
+<details class="faq-item">
+<summary class="faq-item__question"><span>Kuinka kauan auton korjaus kestää Mr.Carilla?</span> <iconify-icon aria-hidden="true" height="24" icon="mdi:chevron-down" width="24"></iconify-icon></summary>
+<div class="faq-item__answer">
+<p>Useimmat huolto- ja korjaustyöt valmistuvat samana päivänä. Vaativammat työt voivat kestää 2–5 työpäivää. Tarkka aikataulu kerrotaan diagnostiikan jälkeen.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary class="faq-item__question"><span>Myöntääkö Mr.Car takuun tehdyille töille?</span> <iconify-icon aria-hidden="true" height="24" icon="mdi:chevron-down" width="24"></iconify-icon></summary>
+<div class="faq-item__answer">
+<p>Kyllä, myönnämme takuun kaikille tehdyille töille. Käytämme vain laadukkaita alkuperäisiä tai luotettavia tarvikeosia. Takuuaika riippuu työn tyypistä.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary class="faq-item__question"><span>Mitä auton korjaus maksaa Mr.Carilla?</span> <iconify-icon aria-hidden="true" height="24" icon="mdi:chevron-down" width="24"></iconify-icon></summary>
+<div class="faq-item__answer">
+<p>Öljyn ja öljynsuodattimen vaihtotyö 50 €, vikakoodien luku ja poisto 25 €, vianetsintä alkaen 50 € ja rengastyöt alkaen 20 € / pyörä. Tarkan hinnan laskemme auton tarkastuksen jälkeen. Työtuntihinta alkaen 45 €. Lisätietoa <a href="#pricing">hintaosiossa</a>.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary class="faq-item__question"><span>Missä Mr.Car-autokorjaamo sijaitsee?</span> <iconify-icon aria-hidden="true" height="24" icon="mdi:chevron-down" width="24"></iconify-icon></summary>
+<div class="faq-item__answer">
+<p>Osoitteemme on Kopli 82a, Tallinn. Koplin kaupunginosasta on vain muutaman minuutin matka keskustaan. Olemme avoinna maanantaista perjantaihin klo 09:00–18:00. <a href="#location">Avaa kartta</a>.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary class="faq-item__question"><span>Mitä automerkkejä Mr.Car korjaa?</span> <iconify-icon aria-hidden="true" height="24" icon="mdi:chevron-down" width="24"></iconify-icon></summary>
+<div class="faq-item__answer">
+<p>Korjaamme kaikkia automerkkejä, kuten Volkswagen, Audi, BMW, Mercedes-Benz, Toyota, Volvo, Ford, Škoda, Peugeot ja Renault.</p>
+</div>
+</details>
+</div>
+</div>
+</section><!--========================================11. REVIEWS========================================-->
+<section class="reviews-section" id="reviews">
+<div class="site-container">
+<div class="reviews__header">
+<div class="section-header"><span class="meta text-accent">/// Asiakkaiden kokemuksia</span>
+<h2>Mitä asiakkaamme sanovat?</h2>
+</div><a class="reviews__google-link" href="https://www.google.com/maps/search/?api=1&amp;query=Mr.Car+Autoremont+Tallinn" rel="noopener" target="_blank"><iconify-icon aria-hidden="true" icon="logos:google" width="58"></iconify-icon><span>Katso kaikki arviot</span></a>
+</div>
+<div class="reviews-grid reveal">
+<div class="review-card">
+<div class="review-card__stars"><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon></div>
+<p class="review-card__text">”Erittäin rehellinen korjaamo. Kertoivat, mitä tarvitsee tehdä ja mitä ei. Hinta oli mukava ja kaikki valmistui nopeasti. Suosittelen!”</p><small class="review-translation">Käännetty venäjästä</small>
+<div class="review-card__author">Андрей К.</div>
+</div>
+<div class="review-card">
+<div class="review-card__stars"><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon></div>
+<p class="review-card__text">”Tallinnan paras autokorjaamo! Tarkka ja nopea diagnostiikka. Kaikki korjattiin kohtuuhintaan.”</p><small class="review-translation">Käännetty venäjästä</small>
+<div class="review-card__author">Мариус Т.</div>
+</div>
+<div class="review-card">
+<div class="review-card__stars"><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon></div>
+<p class="review-card__text">”Olen käynyt useita kertoja. Aina ajallaan ja laadukkaasti. Kokeneet ja kohteliaat asentajat.”</p><small class="review-translation">Käännetty venäjästä</small>
+<div class="review-card__author">Елена С.</div>
+</div>
+<div class="review-card">
+<div class="review-card__stars"><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon><iconify-icon height="18" icon="mdi:star" width="18"></iconify-icon></div>
+<p class="review-card__text">”Vaihteisto alkoi oireilla. Mr.Carilla syy löytyi nopeasti ja korjaus maksoi odotettua vähemmän.”</p><small class="review-translation">Käännetty venäjästä</small>
+<div class="review-card__author">Виктор П.</div>
+</div>
+</div>
+</div>
+</section><!--========================================10. CONTACT FORM========================================-->
+<section class="contact-section" id="contact">
+<div class="contact-grid site-container reveal">
+<div class="contact__info">
+<div class="section-header"><span class="meta text-accent">/// Varaa korjausaika</span>
+<h2>Pyydä<br/>korjausaikaa</h2>
+</div>
+<div class="accent-underline"></div>
+<div aria-label="Asiakaspalvelu" class="contact__people">
+<a class="contact-person" href="tel:+37256461210" aria-label="Asiakaspalvelu: +372 5646 1210"><span class="contact-person__head"> <span class="contact-person__name">Asiakaspalvelu</span> <span class="contact-person__phone">+372 5646 1210</span> </span></a>
+</div>
+</div>
+<div class="contact__form">
+<form id="contactForm"><input name="lang" type="hidden" value="fi"/><input autocomplete="off" name="hp" style="display:none" tabindex="-1" type="text"/><input id="tsStart" name="tsStart" type="hidden"/>
+<div class="form-error-banner" id="formError" style="display:none">Täytä kaikki pakolliset kentät</div>
+<div class="form-group"><label for="name">Nimi</label><input id="name" name="name" placeholder="Nimesi" type="text"/></div>
+<div class="form-group"><label for="carNumber">Rekisteritunnus*</label><input id="carNumber" name="carNumber" placeholder="ABC-123" required="" type="text"/></div>
+<div class="form-group"><label for="email">Sähköposti*</label><input id="email" name="email" placeholder="nimi@esimerkki.fi" required="" type="email"/></div>
+<div class="form-group"><label for="phone">Puhelinnumero</label><input id="phone" name="phone" placeholder="+358 ... / +372 ..." type="tel"/></div>
+<div class="form-group"><label for="message">Viesti*</label><textarea id="message" name="message" placeholder="Kuvaile ongelmaa tai tarvittavaa työtä" required=""></textarea></div><button class="btn btn-primary" style="width: 100%; justify-content: center;" type="submit">Lähetä pyyntö <span class="arrow">↗</span></button>
+</form>
+</div>
+</div>
+</section><!--========================================11. MAP+LOCATION========================================-->
+<section class="location-section" id="location">
+<div class="location-grid site-container reveal">
+<div class="location__info">
+<div><span class="meta text-accent">/// Näin löydät meille</span>
+<h2>Olemme lähellä</h2>
+</div>
+<div class="location__detail"><span class="location__label">Osoite</span><span class="location__value">Kopli 82a,
+                        10412 Tallinn</span></div>
+<div class="location__detail"><span class="location__label">Aukioloajat</span><span class="location__value">Ma–pe: 09:00–18:00</span><span class="location__value" style="color: var(--text-dimmed);">La–su: suljettu</span></div>
+<div class="location__detail"><span class="location__label">Puhelinnumero</span>
+<div class="location__contacts">
+                <a href="tel:+37256461210" class="location-contact" aria-label="Asiakaspalvelu: +372 5646 1210">
+                    <span class="location-contact__line">
+                        <span class="location-contact__name">Asiakaspalvelu</span>
+                        <span class="location-contact__phone">+372 5646 1210</span>
+                    </span>
+                </a>
+            </div>
+</div>
+<div class="location__detail"><span class="location__label">Sähköposti</span><a class="location__value" href="mailto:info@mrcar.ee">info@mrcar.ee</a></div><a class="btn btn-secondary" href="https://maps.google.com/?q=Kopli+82a+Tallinn" rel="noopener" target="_blank">Avaa reittiohje <span class="arrow">↗</span></a>
+</div>
+<div class="location__map"><iframe allowfullscreen="" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2028.9!2d24.7367!3d59.4428!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x469294a73d8b6a69%3A0x4e7e0e6e7e6e7e6e!2sKopli+82a%2C+Tallinn!5e0!3m2!1sfi!2see!4v1600000000000!5m2!1sfi!2see&amp;hl=fi" title="Mr.Car kartalla"></iframe></div>
+</div>
+</section><!--========================================12. FOOTER========================================-->
+<footer class="footer">
+    <div class="footer-grid site-container">
+      <div>
+        <div class="footer__col-title">Yhteystiedot</div>
+        <div class="footer__text">
+          Asiakaspalvelu: <a href="tel:+37256461210" aria-label="Asiakaspalvelu: +372 5646 1210">+372 5646 1210</a><br>
+          <a href="mailto:info@mrcar.ee">info@mrcar.ee</a><br>
+          Kopli 82a, 10412 Tallinn
+        </div>
+        <div class="footer__socials">
+          <a href="https://www.facebook.com/profile.php?id=61578161038234" class="footer__social-link" aria-label="Facebook" target="_blank" rel="noopener">
+            <iconify-icon icon="mdi:facebook" aria-hidden="true"></iconify-icon>
+            <span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Facebook</span>
+          </a>
+          <a href="https://www.instagram.com/mrcar.ee/" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener">
+            <iconify-icon icon="mdi:instagram" aria-hidden="true"></iconify-icon>
+            <span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Instagram</span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Yritystiedot</div>
+        <div class="footer__text footer__text--rekvisiidid">
+          ANET EESTI OÜ<br>
+          Reg. nr: 10233521<br>
+          ALV-tunniste: EE100321511<br>
+          LHV: EE54 7700 7710 0969 0559<br>
+          SEB: EE10 1010 0520 0108 4005
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Aukioloajat</div>
+        <div class="footer__text">
+          Maanantai–perjantai<br>
+          <strong style="color: var(--text-main);">09:00 – 18:00</strong><br><br>
+          Lauantai–sunnuntai<br>
+          <span style="color: var(--text-dimmed);">Suljettu</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Mr.Car Autoremont Tallinn</span>
+      <a href="/fi/ehdot">Yleiset ehdot</a>
+      <a href="/fi/tietosuoja">Tietosuojaseloste</a>
+      <span>Designed by <a href="https://agentica.ee" target="_blank" rel="noopener">Agentica</a></span>
+    </div>
+  </footer><!--========================================SCRIPTS========================================-->
+<script> // Mobile menu
+        const burger = document.getElementById('burgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeBtn = document.getElementById('closeMenu');
+
+        burger.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeBtn.addEventListener('click', closeMobileMenu);
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+
+            // Also close mega menu if open
+            const megaMenu = document.getElementById('mobileMegaMenu');
+            const toggleLink = document.querySelector('.mobile-menu__link[onclick="toggleMobileMegaMenu(event)"]');
+            if (megaMenu) megaMenu.classList.remove('is-open');
+            if (toggleLink) toggleLink.classList.remove('is-open');
+        }
+
+        function toggleMobileMegaMenu(e) {
+            e.preventDefault();
+            const megaMenu = document.getElementById('mobileMegaMenu');
+            const toggleLink = e.currentTarget;
+
+            megaMenu.classList.toggle('is-open');
+            toggleLink.classList.toggle('is-open');
+        }
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.scrollY;
+
+            if (currentScroll > 100) {
+                navbar.style.borderBottomColor = 'var(--accent-primary)';
+            }
+
+            else {
+                navbar.style.borderBottomColor = '';
+            }
+
+            lastScroll = currentScroll;
+        });
+        // Form handling
+        const contactForm = document.getElementById('contactForm');
+
+        if (contactForm) {
+            // Set initial timestamp
+            const tsStartInput = document.getElementById('tsStart');
+            if (tsStartInput) tsStartInput.value = Date.now();
+
+            const requiredFields = contactForm.querySelectorAll('[required]');
+            const formErrorBanner = document.getElementById('formError');
+
+            const clearFieldError = (field) => {
+                field.classList.remove('form-error');
+                const allRequiredFilled = Array.from(requiredFields).every(f => f.value.trim() !== '');
+
+                if (allRequiredFilled && formErrorBanner) {
+                    formErrorBanner.style.display = 'none';
+                }
+            }
+
+                ;
+
+            requiredFields.forEach(field => {
+                field.addEventListener('input', () => clearFieldError(field));
+                field.addEventListener('change', () => clearFieldError(field));
+            });
+
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                let hasError = false;
+
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        field.classList.add('form-error');
+                        hasError = true;
+                    }
+
+                    else {
+                        field.classList.remove('form-error');
+                    }
+                });
+
+                if (hasError) {
+                    if (formErrorBanner) formErrorBanner.style.display = 'block';
+                    return;
+                }
+
+                const btn = this.querySelector('button[type="submit"]');
+                const originalText = btn.innerHTML;
+                btn.disabled = true;
+                btn.innerHTML = 'Lähetetään...';
+
+                const formData = new FormData(contactForm);
+                const data = Object.fromEntries(formData.entries());
+                data.pageUrl = window.location.href;
+
+                fetch('/api/lead', {
+
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+
+                    ,
+                    body: JSON.stringify(data)
+
+                }).then(response => response.json()).then(result => {
+                    if (result.success) {
+                        showSnackbar('Kiitos! Pyyntösi on lähetetty.');
+                        contactForm.reset();
+                        if (tsStartInput) tsStartInput.value = Date.now();
+                    }
+
+                    else {
+                        showSnackbar('Pyynnön lähettäminen epäonnistui. Yritä uudelleen.', true);
+                    }
+
+                }).catch(error => {
+                    console.error('Error:', error);
+                    showSnackbar('Pyynnön lähettäminen epäonnistui. Yritä uudelleen.', true);
+
+                }).finally(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+                });
+            });
+        }
+
+        function showSnackbar(message, isError = false) {
+            var x = document.getElementById("snackbar");
+            if (!x) return;
+            if (message) x.innerText = message;
+            x.className = "snackbar show";
+            if (isError) x.style.backgroundColor = "var(--error)";
+            else x.style.backgroundColor = "";
+
+            setTimeout(function () {
+                x.className = x.className.replace("show", "");
+            }
+
+                , 4000);
+        }
+
+        // Scroll Reveal
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        }
+
+            ;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }
+
+            , observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ========================================
+        // Service Status Countdown Timer
+        // Schedule: Mon–Fri 09:00–18:00 (Europe/Tallinn)
+        // ========================================
+        (function () {
+            const OPEN_HOUR = 9;
+            const CLOSE_HOUR = 18;
+            const TZ = 'Europe/Tallinn';
+
+            const statusEl = document.getElementById('serviceStatus');
+            const stateEl = document.getElementById('statusState');
+            const cdH = document.getElementById('cdHours');
+            const cdM = document.getElementById('cdMinutes');
+            const cdS = document.getElementById('cdSeconds');
+
+            function getTallinnTime() {
+                const now = new Date();
+
+                const tallinnStr = now.toLocaleString('en-US', {
+                    timeZone: TZ
+                });
+                return new Date(tallinnStr);
+            }
+
+            function isWorkday(day) {
+                return day >= 1 && day <= 5; // Mon=1 ... Fri=5
+            }
+
+            function getServiceState() {
+                const t = getTallinnTime();
+                const day = t.getDay();
+                const hour = t.getHours();
+                const min = t.getMinutes();
+                const timeDecimal = hour + min / 60;
+
+                if (isWorkday(day) && timeDecimal >= OPEN_HOUR && timeDecimal < CLOSE_HOUR) {
+                    return 'open';
+                }
+
+                return 'closed';
+            }
+
+            function getNextTransition() {
+                const now = getTallinnTime();
+                const day = now.getDay();
+                const state = getServiceState();
+
+                if (state === 'open') {
+                    // Open: countdown to today 18:00
+                    const target = new Date(now);
+                    target.setHours(CLOSE_HOUR, 0, 0, 0);
+                    return target - now;
+                }
+
+                // Closed: find next opening (Mon–Fri 09:00)
+                const target = new Date(now);
+                target.setHours(OPEN_HOUR, 0, 0, 0);
+
+                if (isWorkday(day) && now.getHours() < OPEN_HOUR) {
+                    // Before opening on a workday — opens today
+                    return target - now;
+                }
+
+                // After closing or on weekends — find next workday
+                let daysToAdd = 1;
+                let nextDay = (day + 1) % 7;
+
+                while (!isWorkday(nextDay)) {
+                    daysToAdd++;
+                    nextDay = (nextDay + 1) % 7;
+                }
+
+                target.setDate(target.getDate() + daysToAdd);
+                return target - now;
+            }
+
+            function pad(n) {
+                return String(Math.floor(n)).padStart(2, '0');
+            }
+
+            function updateCountdown() {
+                const state = getServiceState();
+                const ms = getNextTransition();
+
+                // Update state
+                if (state === 'open') {
+                    statusEl.setAttribute('data-state', 'open');
+                    stateEl.textContent = 'Avoinna';
+                }
+
+                else {
+                    statusEl.setAttribute('data-state', 'closed');
+                    stateEl.textContent = 'Suljettu';
+                }
+
+                // Calculate time
+                const totalSec = Math.max(0, Math.floor(ms / 1000));
+                const hours = Math.floor(totalSec / 3600);
+                const minutes = Math.floor((totalSec % 3600) / 60);
+                const seconds = totalSec % 60;
+
+                cdH.textContent = pad(hours);
+                cdM.textContent = pad(minutes);
+                cdS.textContent = pad(seconds);
+            }
+
+            // Run immediately, then every second
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        })();
+
+        // Google Rating Fetch
+        (function () {
+            const ratingContainer = document.getElementById('google-rating');
+            const reviewsGrid = document.querySelector('.reviews-grid');
+
+            const fallbackData = {
+                rating: 4.9, user_ratings_total: 103
+            }
+
+                ;
+
+            async function fetchRating() {
+                try {
+                    const response = await fetch('/api/google-rating?lang=fi');
+                    const data = await response.json();
+
+                    const mappedData = {
+                        rating: data.rating,
+                        user_ratings_total: data.reviewsCount,
+                        reviews: data.reviews
+                    }
+
+                        ;
+
+                    if (typeof updateUI === 'function') {
+                        updateUI(mappedData);
+                    }
+                }
+
+                catch (error) {
+                    console.error('Error fetching rating:', error);
+                    if (typeof updateUI === 'function') {
+                        updateUI(fallbackData);
+                    }
+                }
+            }
+
+            function updateUI(data) {
+                if (!ratingContainer) return;
+                const rating = data.rating || fallbackData.rating;
+                const count = data.user_ratings_total || fallbackData.user_ratings_total;
+
+                ratingContainer.innerHTML = ` <a href="https://www.google.com/maps/search/?api=1&query=Mr.Car+Autoremont+Tallinn" target="_blank" rel="noopener" class="services__rating-link" > <div style="display: flex; align-items: center; gap: 0.75rem;" > <div class="services__rating-stars" > <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" ><path fill="currentColor" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2L9.19 8.63L2 9.24l5.46 4.73L5.82 21z" /></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" ><path fill="currentColor" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2L9.19 8.63L2 9.24l5.46 4.73L5.82 21z" /></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" ><path fill="currentColor" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2L9.19 8.63L2 9.24l5.46 4.73L5.82 21z" /></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" ><path fill="currentColor" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2L9.19 8.63L2 9.24l5.46 4.73L5.82 21z" /></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" ><path fill="currentColor" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2L9.19 8.63L2 9.24l5.46 4.73L5.82 21z" /></svg> </div> <div class="services__rating-text" style="display: flex; align-items: center;" > <span class="services__rating-value" style="display: flex; align-items: center;" >${rating.toLocaleString('fi-FI', {minimumFractionDigits: 1, maximumFractionDigits: 1})
+                    }
+
+                    </span> <span class="services__rating-count" style="margin-left: 4px; display: flex; align-items: center;" >(${count
+                    })</span> <span class="services__rating-label" style="display: flex; align-items: center;" > <iconify-icon icon="logos:google" width="58" style="display: flex; align-items: center; margin-left: 8px;" ></iconify-icon> </span> </div> </div> </a> `;
+                ratingContainer.style.opacity = '1';
+
+                if (reviewsGrid && data.reviews && data.reviews.length > 0) {
+                    // Inserted into the Finnish homepage at authoring time.
+const escapeReview = value => String(value || '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[char]));
+const reviewsHtml = data.reviews.filter(r => r.text).slice(0, 4).map(r => {
+    const stars = '★'.repeat(Math.max(0, Math.min(5, Math.round(Number(r.rating) || 5))));
+    const language = /^[a-z]{2}(?:-[a-zA-Z]{2})?$/.test(r.language || '') ? r.language : '';
+    const translated = r.translated === true || Boolean(r.original_language && language && r.original_language !== language);
+    const note = translated ? 'Googlen käännös' : (language && language !== 'fi' ? 'Arvio alkuperäisellä kielellä' : '');
+    return `<div class="review-card">
+        <div class="review-card__stars" aria-label="${Math.round(Number(r.rating) || 5)} / 5">${stars}</div>
+        <p class="review-card__text"${language ? ` lang="${language}"` : ''}>”${escapeReview(r.text)}”</p>
+        ${note ? `<small class="review-translation">${note}</small>` : ''}
+        <div class="review-card__author">${escapeReview(r.author_name)}</div>
+    </div>`;
+}).join('');
+
+reviewsGrid.innerHTML = reviewsHtml;
+                }
+            }
+
+            fetchRating();
+        })();
+    </script><!-- Snackbar Component -->
+<div class="snackbar" id="snackbar">Pyyntö lähetettiin onnistuneesti!</div>
+<!-- Lazy load hero video after LCP to preserve mobile bandwidth -->
+<script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var v = document.getElementById("heroVideo");
+            if (v) {
+                v.poster = window.innerWidth < 768 ? '/pics/hero-mobile.webp' : '/pics/hero-desktop.webp';
+                var delay = window.innerWidth < 768 ? 3000 : 0;
+                setTimeout(function () {
+                    v.innerHTML = '<source src="/video/master_ratchet_vp9_crf28.webm" type="video/webm"><source src="/video/master_ratchet_h264_crf28.mp4" type="video/mp4">';
+                    v.load();
+                    var playPromise = v.play();
+                    if(playPromise !== undefined) {
+                        playPromise.catch(function(e) { });
+                    }
+                }, delay);
+            }
+        });
+    </script>
+<script defer="" src="/scripts/lead-form-upload.js?v=c7d18a86f818"></script>
+<script defer="" src="/scripts/site-language.js?v=020cae3d536f"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+{
+  "created": "2026-12-04",
+  "reviewMode": "self_review",
+  "separateModelBenchmarkPerformed": false,
+  "searchVisibilityTestPerformed": false,
+  "criteria": [
+    "No omissions or invented facts",
+    "Preserve prices, limits, placeholders, HTML and URLs",
+    "Natural Finnish and consistent automotive terminology",
+    "Record source conflicts separately; do not score unreviewed output as approved"
+  ],
+  "authoringSamples": [
+    {
+      "messageId": "fi0001",
+      "source": "Диагностика и электрика",
+      "referenceTarget": "Diagnostiikka ja autosähkö"
+    },
+    {
+      "messageId": "fi0020",
+      "source": "Не затягивайте — электрические проблемы прогрессируют",
+      "referenceTarget": "Älä lykkää korjausta – sähköviat voivat pahentua"
+    },
+    {
+      "messageId": "fi0050",
+      "source": "Диагностика и ремонт становятся сложнее",
+      "referenceTarget": "Vianetsintä ja korjaus vaikeutuvat"
+    },
+    {
+      "messageId": "fi0100",
+      "source": "Работаем с электрической документацией производителя, а не «на глаз».",
+      "referenceTarget": "Käytämme valmistajan sähköteknistä dokumentaatiota emmekä työskentele silmämääräisten arvauksien varassa."
+    },
+    {
+      "messageId": "fi0200",
+      "source": "BMW N20 / B48",
+      "referenceTarget": "BMW N20 / B48"
+    },
+    {
+      "messageId": "fi0300",
+      "source": "Диагностика и ремонт двигателей в Таллинне: Check Engine, перегрев, расход масла, ГРМ, ГБЦ и другие моторные работы.",
+      "referenceTarget": "Moottorien diagnostiikka ja korjaus Tallinnassa: Check Engine, ylikuumeneminen, öljynkulutus, jakopää, sylinterikansi ja muut moottorityöt."
+    },
+    {
+      "messageId": "fi0400",
+      "source": "Обслуживание цепного привода ГРМ",
+      "referenceTarget": "Ketjukäyttöisen jakopään huolto"
+    },
+    {
+      "messageId": "fi0500",
+      "source": "Наши услуги по ремонту КПП:",
+      "referenceTarget": "Vaihteistopalvelumme:"
+    },
+    {
+      "messageId": "fi0600",
+      "source": "Степень коррозии, деформации или повреждения",
+      "referenceTarget": "Korroosion, muodonmuutoksen tai vaurion laajuus"
+    },
+    {
+      "messageId": "fi0700",
+      "source": "Нестабильность и снижение управляемости",
+      "referenceTarget": "Epävakaus ja hallittavuuden heikkeneminen"
+    },
+    {
+      "messageId": "fi0800",
+      "source": "Сколько стоит замена шаровой опоры в Таллинне?",
+      "referenceTarget": "Mitä pallonivelen vaihto Tallinnassa maksaa?"
+    },
+    {
+      "messageId": "fi0900",
+      "source": "Двигатель работает нестабильно или горит сервисный индикатор",
+      "referenceTarget": "Moottori käy epätasaisesti tai huollon merkkivalo palaa"
+    },
+    {
+      "messageId": "fi1000",
+      "source": "После согласования заменяем масло, фильтры, свечи, технические жидкости или другие элементы согласно выбранному объёму обслуживания и технологии производителя.",
+      "referenceTarget": "Sopimisen jälkeen vaihdamme öljyn, suodattimet, tulpat, nesteet tai muut osat valitun huoltolaajuuden ja valmistajan menetelmän mukaan."
+    },
+    {
+      "messageId": "fi1092",
+      "source": "Техническое обслуживание автомобиля в Таллинне | ТО от 45 € — Mr.Car",
+      "referenceTarget": "Autohuolto Tallinnassa | Huoltotyö alkaen 50 € – Mr.Car"
+    },
+    {
+      "messageId": "fi1200",
+      "source": "Заменяем моторное масло, масляный фильтр и уплотнение сливной пробки (при необходимости). При расширенном обслуживании также заменяем воздушный, салонный и топливный фильтры.",
+      "referenceTarget": "Vaihdamme moottoriöljyn, öljynsuodattimen ja tarvittaessa tyhjennystulpan tiivisteen. Laajemmassa huollossa vaihdamme myös ilma-, raitisilma- ja polttoainesuodattimet."
+    },
+    {
+      "messageId": "fi1300",
+      "source": "Покупка б/у автомобиля — это всегда риск. Скрученный пробег, скрытые ДТП, проблемы с двигателем — всё это может обнаружиться уже после сделки.",
+      "referenceTarget": "Käytetyn auton ostoon liittyy riskejä. Mittarilukeman manipulointi, piilotetut kolarivauriot ja moottoriviat voivat ilmetä vasta kaupan jälkeen."
+    },
+    {
+      "messageId": "fi1400",
+      "source": "Замена масла и ТО",
+      "referenceTarget": "Öljynvaihto ja huolto"
+    },
+    {
+      "messageId": "fi1459",
+      "source": "Замена масла от 35€, диагностика от 40€, шиномонтаж от 20€ за колесо. Точный расчёт стоимости делаем после осмотра автомобиля. Стоимость нормо-часа — от 45€. Подробнее смотрите в <a href=\"#pricing\">разделе цен</a>.",
+      "referenceTarget": "Öljyn ja öljynsuodattimen vaihtotyö 50 €, vikakoodien luku ja poisto 25 €, vianetsintä alkaen 50 € ja rengastyöt alkaen 20 € / pyörä. Tarkan hinnan laskemme auton tarkastuksen jälkeen. Työtuntihinta alkaen 45 €. Lisätietoa <a href=\"#pricing\">hintaosiossa</a>."
+    },
+    {
+      "messageId": "fi1583",
+      "source": "80€ / 1 раз",
+      "referenceTarget": "80 € / kerta"
+    },
+    {
+      "messageId": "fi1720",
+      "source": "Me kogume andmeid, mida te edastate meile broneerimisvormi kaudu: nimi, telefoninumber, auto mark ja mudel ning teie sõnum.",
+      "referenceTarget": "Keräämme yhteydenottolomakkeella antamasi tiedot: nimen, sähköpostiosoitteen, puhelinnumeron, rekisteritunnuksen, ajoneuvon tiedot ja viestin sekä halutessasi lisäämäsi liitteet."
+    },
+    {
+      "messageId": "fi1800",
+      "source": "12.3. Garantii ei kehti, kui:",
+      "referenceTarget": "12.3. Takuu ei ole voimassa, jos:"
+    },
+    {
+      "messageId": "fi2000",
+      "source": "Частые вопросы о диагностике автомобиля",
+      "referenceTarget": "Usein kysyttyä autodiagnostiikasta"
+    },
+    {
+      "messageId": "fi2112",
+      "source": "На каждый ремонт — письменная гарантия 12 месяцев или 30 000 км на запчасти и работу.",
+      "referenceTarget": "Työlle ja varaosille myönnetään kirjallinen takuu yleisten ehtojen mukaisesti. Yksityishenkilöille 12 kuukautta tai 20 000 km, oikeushenkilöille 6 kuukautta tai 10 000 km sen mukaan, kumpi täyttyy ensin. Tarkemmat rajaukset palveluehdoissa."
+    },
+    {
+      "messageId": "fi2252",
+      "source": "«На Golf 4 TDI хрустела 2-я и 3-я передача. В Mr.Car заменили синхронизаторы за 4 дня. Коробка переключается мягко, как новая. Цена была чёткая с самого начала — никаких сюрпризов.»",
+      "referenceTarget": "”Golf 4 TDI:n kakkos- ja kolmosvaihde rahisivat. Mr.Car vaihtoi synkronointiosat 4 päivässä. Vaihteisto toimii pehmeästi kuin uusi. Hinta oli selvä alusta asti ilman yllätyksiä.”"
+    },
+    {
+      "messageId": "fi2307",
+      "source": "Замена комплекта сцепления (диск + корзина + выжимной подшипник) стоит от 300€ с учётом работы. Стоимость зависит от марки и модели автомобиля. Смету озвучиваем до начала работ.",
+      "referenceTarget": "Kytkinsarjan eli levyn, paineasetelman ja painelaakerin vaihto maksaa töineen alkaen 400 €. Hinta riippuu merkistä ja mallista. Annamme arvion ennen työn aloittamista."
+    },
+    {
+      "messageId": "fi2547",
+      "source": "Ремонт тормозов и замена тормозных колодок в Таллине: колодки, диски, суппорты, тормозная жидкость, ABS. Гарантия 12 месяцев. Kopli 82a.",
+      "referenceTarget": "Jarrujen korjaus ja jarrupalojen vaihto Tallinnassa: palat, levyt, satulat, jarruneste ja ABS. Takuu palveluehtojen mukaan. Kopli 82a."
+    },
+    {
+      "messageId": "fi2779",
+      "source": "Барабан изношен ниже допустимого диаметра или повреждён перегревом. Рабочий цилиндр потёк, тормозная жидкость попала на колодки. Возможна потеря эффективности ручника и занос задней оси при резком торможении. Полное восстановление задней тормозной оси на Polo/Rapid — от 180–220 € с запчастями.",
+      "referenceTarget": "Rummun sisähalkaisija ylittää sallitun rajan tai rumpu on kuumuuden vaurioittama. Sylinteri vuotaa ja neste kastelee kengät. Käsijarrun teho voi heiketä ja takapää luistaa äkkijarrutuksessa. Polon/Rapidin takajarrujen täydellinen kunnostus osineen alkaen 180–220 €."
+    },
+    {
+      "messageId": "fi2846",
+      "source": "Стандартные барабанные системы, drum-in-hat внутри диска, коммерческие автомобили и электрокары. Работаем как с простыми городскими авто, так и со сложными тормозными механизмами.",
+      "referenceTarget": "Tavalliset rumpujarrut, levyn sisäinen drum-in-hat ja hyötyautot. Huollamme yksinkertaiset kaupunkiautot ja vaativat mekanismit. Sähköautojen rumpujarruista kerrotaan tässä yleisenä teknisenä tietona; Mr.Car ei tarjoa sähköautohuoltoa."
+    },
+    {
+      "messageId": "fi2986",
+      "source": "Mugav koht Pohja-Tallinna, Kopli, Pelguranna ja Kalamaja klientidele. ER 09:0018:00. Ei tea, mis sumptomid sul on? <a href=\"/services/webasto-sumptomid\" style=\"color: var(--success); font-weight: 700;\">Vaata Webasto sumptomeid &gt;</a>",
+      "referenceTarget": "Kätevä sijainti Põhja-Tallinnan, Koplin, Pelgurannan ja Kalamajan asiakkaille. Ma–pe 09:00–18:00. Etkö tunnista oireita? <a href=\"/services/webasto-sumptomid\" style=\"color: var(--success); font-weight: 700;\">Katso Webaston oireet &gt;</a>"
+    },
+    {
+      "messageId": "fi3141",
+      "source": "Paringut ei onnestunud saata. Proovige uuesti.",
+      "referenceTarget": "Pyynnön lähettäminen epäonnistui. Yritä uudelleen."
+    }
+  ],
+  "postPublicationQuestions": [
+    {
+      "question": "Mistä löydän autokorjaamon Tallinnassa?",
+      "expectedSource": "https://www.mrcar.ee/fi"
+    },
+    {
+      "question": "Mitä palveluita Mr.Car tarjoaa Tallinnassa?",
+      "expectedSource": "https://www.mrcar.ee/fi/palvelut"
+    },
+    {
+      "question": "Missä voin teettää öljynvaihdon Tallinnassa?",
+      "expectedSource": "https://www.mrcar.ee/fi/palvelut/oljynvaihto"
+    },
+    {
+      "question": "Mitä eroa on vikakoodien luvulla ja auton vianmäärityksellä?",
+      "expectedSource": "https://www.mrcar.ee/fi/palvelut/autodiagnostiikka"
+    },
+    {
+      "question": "Korjaako Mr.Car manuaalivaihteistoja?",
+      "expectedSource": "https://www.mrcar.ee/fi/palvelut/manuaalivaihteiston-korjaus"
+    },
+    {
+      "question": "Huoltaako Mr.Car DSG-automaattivaihteistoja?",
+      "expectedSource": "https://www.mrcar.ee/fi/palvelut/automaattivaihteiston-korjaus"
+    },
+    {
+      "question": "Missä voi tarkistuttaa jarrut Tallinnassa?",
+      "expectedSource": "https://www.mrcar.ee/fi/palvelut/jarruhuolto"
+    },
+    {
+      "question": "Milloin jakohihna tai jakoketju pitää vaihtaa?",
+      "expectedSource": "https://www.mrcar.ee/fi/palvelut/jakohihnan-ja-jakoketjun-vaihto"
+    },
+    {
+      "question": "Korjaako Mr.Car Webasto-lämmittimiä?",
+      "expectedSource": "https://www.mrcar.ee/fi/palvelut/webasto-korjaus"
+    },
+    {
+      "question": "Mistä Webaston käynnistymisongelma voi johtua?",
+      "expectedSource": "https://www.mrcar.ee/fi/palvelut/webasto-oireet-ja-vikakoodit"
+    },
+    {
+      "question": "Miten pyydän huoltoaikaa Mr.Carilta?",
+      "expectedSource": "https://www.mrcar.ee/fi/yhteystiedot"
+    },
+    {
+      "question": "Mitkä ovat Mr.Carin aukioloajat ja osoite?",
+      "expectedSource": "https://www.mrcar.ee/fi/yhteystiedot"
+    }
+  ],
+  "searchRunFields": [
+    "date",
+    "productAndVersion",
+    "queryLanguage",
+    "region",
+    "question",
+    "mentionedMrCar",
+    "citedUrl",
+    "factualErrors"
+  ]
+}

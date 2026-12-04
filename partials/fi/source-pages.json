@@ -1,0 +1,70 @@
+{
+  "home": {
+    "language": "ru",
+    "file": "ru/index.html"
+  },
+  "services_index": {
+    "language": "ru",
+    "file": "ru/uslugi.html"
+  },
+  "prices": {
+    "language": "ru",
+    "file": "ru/tseny.html"
+  },
+  "contact": {
+    "language": "ru",
+    "file": "ru/kontakt.html"
+  },
+  "about": {
+    "language": "ru",
+    "file": "ru/o-nas.html"
+  },
+  "gallery": {
+    "language": "ru",
+    "file": "ru/galereya.html"
+  },
+  "privacy": {
+    "language": "et",
+    "file": "privaatsus/index.html"
+  },
+  "terms": {
+    "language": "et",
+    "file": "tingimused.html"
+  },
+  "diagnostics": {
+    "language": "ru",
+    "file": "ru/services/diagnostika.html"
+  },
+  "transmission": {
+    "language": "ru",
+    "file": "ru/services/remont-kpp.html"
+  },
+  "manual_transmission": {
+    "language": "ru",
+    "file": "ru/services/remont-mkpp.html"
+  },
+  "automatic_transmission": {
+    "language": "ru",
+    "file": "ru/services/remont-akpp.html"
+  },
+  "brakes": {
+    "language": "ru",
+    "file": "ru/services/zamena-tormoznyh-kolodok.html"
+  },
+  "disc_brakes": {
+    "language": "ru",
+    "file": "ru/services/diskovye-tormoza.html"
+  },
+  "drum_brakes": {
+    "language": "ru",
+    "file": "ru/services/barabannye-tormoza.html"
+  },
+  "webasto": {
+    "language": "et",
+    "file": "services/webasto-diagnostika.html"
+  },
+  "webasto_symptoms": {
+    "language": "ru",
+    "file": "ru/services/webasto-simptomy.html"
+  }
+}

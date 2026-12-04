@@ -11,18 +11,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentFilter = 'all';
 
+    const normalizeSearch = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase(document.documentElement.lang || 'et').trim();
+    const finnishAliases = { 'jarrut': 'jarru', 'jarrupalat': 'jarru', 'jarrupalojen': 'jarru', 'oljy': 'oljy', 'vikakoodi': 'diagnostiikka' };
     function filterCards() {
-        const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+        const rawQuery = searchInput ? normalizeSearch(searchInput.value) : '';
+        const query = document.documentElement.lang === 'fi' ? (finnishAliases[rawQuery] || rawQuery) : rawQuery;
         let visibleCount = 0;
 
         cards.forEach(card => {
             const cardGroup = card.getAttribute('data-group') || '';
-            const cardTitle = card.querySelector('.listing-card__title').textContent.toLowerCase();
-            const cardTagsMatch = Array.from(card.querySelectorAll('.listing-tag'))
-                .some(tag => tag.textContent.toLowerCase().includes(query));
-            const cardDescMatch = card.querySelector('.listing-card__desc').textContent.toLowerCase().includes(query);
+            const cardTitle = normalizeSearch(card.querySelector('.listing-card__title').textContent);
+            const cardTagsMatch = Array.from(card.querySelectorAll('.listing-tag, .listing-card__tags span'))
+                .some(tag => normalizeSearch(tag.textContent).includes(query));
+            const cardDescMatch = normalizeSearch(card.querySelector('.listing-card__desc').textContent).includes(query);
             const cardListMatch = Array.from(card.querySelectorAll('.listing-card__list li'))
-                .some(li => li.textContent.toLowerCase().includes(query));
+                .some(li => normalizeSearch(li.textContent).includes(query));
 
             const matchesFilter = currentFilter === 'all' || cardGroup === currentFilter;
             const matchesSearch = query === '' || cardTitle.includes(query) || cardTagsMatch || cardDescMatch || cardListMatch;

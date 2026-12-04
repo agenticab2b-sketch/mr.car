@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..', '..');
+const localeRoutes = require('../../partials/site-locales');
 const IGNORE_DIRS = new Set([
   '.agent',
   '.claude',
@@ -46,6 +47,8 @@ const PRIORITY_SEO_LIMITS = new Map([
   ['en/services/manual-transmission-repair.html', { maxTitle: 65, maxDescription: 158 }],
 ]);
 const REQUIRED_INTERNAL_LINKS = new Map([
+  ['fi/palvelut/webasto-korjaus.html', ['/fi/palvelut/webasto-oireet-ja-vikakoodit']],
+  ['fi/palvelut.html', ['/fi/palvelut/webasto-oireet-ja-vikakoodit']],
   ['services/webasto-diagnostika.html', ['/services/webasto-sumptomid']],
   ['ru/services/webasto.html', ['/ru/services/webasto-simptomy']],
   ['en/services/webasto-repair.html', ['/en/services/webasto-symptoms']],
@@ -54,10 +57,15 @@ const REQUIRED_INTERNAL_LINKS = new Map([
   ['en/services.html', ['/en/services/webasto-symptoms']],
 ]);
 
+for (const page of localeRoutes.pages) {
+  PRIORITY_SEO_LIMITS.set(page.files.fi, { maxTitle: 65, maxDescription: 158 });
+}
+
 const serviceMaps = {
   et: loadServiceSlugs(path.join(ROOT, 'services')),
   ru: loadServiceSlugs(path.join(ROOT, 'ru', 'services')),
   en: loadServiceSlugs(path.join(ROOT, 'en', 'services')),
+  fi: loadServiceSlugs(path.join(ROOT, 'fi', 'palvelut')),
 };
 
 walk(ROOT);
@@ -79,6 +87,7 @@ for (const filePath of PUBLIC_HTML) {
 }
 
 checkSitemap();
+checkLocaleCoverage();
 
 if (failures.length) {
   console.error('Quality gate failed:\n');
@@ -159,7 +168,7 @@ function checkServiceFormLeadWiring(relPath, content) {
 }
 
 function checkServiceLinks(relPath, content) {
-  const hrefRegex = /href=["'](\/(?:ru\/|en\/)?services\/[^"'#?]+(?:\.html)?)(?:[#?][^"']*)?["']/gi;
+  const hrefRegex = /href=["'](\/(?:(?:ru\/|en\/)?services|fi\/palvelut)\/[^"'#?]+(?:\.html)?)(?:[#?][^"']*)?["']/gi;
   let match;
 
   while ((match = hrefRegex.exec(content)) !== null) {
@@ -173,7 +182,7 @@ function checkServiceLinks(relPath, content) {
     let lang = 'et';
     let slug = parts[1];
 
-    if (parts[0] === 'ru' || parts[0] === 'en') {
+    if (parts[0] === 'ru' || parts[0] === 'en' || parts[0] === 'fi') {
       if (parts.length < 3) continue;
       lang = parts[0];
       slug = parts[2];
@@ -232,7 +241,7 @@ function checkRequiredInternalLinks(relPath, content) {
 }
 
 function checkWebastoMainContent(relPath, content) {
-  if (relPath !== 'services/webasto-diagnostika.html') return;
+  if (!['services/webasto-diagnostika.html', 'fi/palvelut/webasto-korjaus.html'].includes(relPath)) return;
   for (const [className, minimum] of [['wb-step', 5], ['wb-check-item', 8], ['wb-benefit', 4], ['wb-faq__item', 6]]) {
     const count = content.split(`class="${className}"`).length - 1;
     if (count < minimum) failures.push({ type: 'webasto-content', file: relPath, message: `expected at least ${minimum} ${className} items, found ${count}` });
@@ -248,8 +257,46 @@ function isServicePage(relPath) {
   return (
     relPath.startsWith('services/') ||
     relPath.startsWith('ru/services/') ||
-    relPath.startsWith('en/services/')
+    relPath.startsWith('en/services/') ||
+    relPath.startsWith('fi/palvelut/')
   );
+}
+
+function checkLocaleCoverage() {
+  const origin = 'https://www.mrcar.ee';
+  const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  for (const page of localeRoutes.pages) {
+    for (const [lang, route] of Object.entries(page.paths)) {
+      if (!route) continue;
+      const relFile = page.files[lang];
+      const full = path.join(ROOT, relFile);
+      const fail = message => failures.push({ type: 'locale-coverage', file: relFile, message });
+      if (!fs.existsSync(full)) { fail(`missing ${lang} equivalent for ${page.pageId}`); continue; }
+      const html = fs.readFileSync(full, 'utf8');
+      if (!new RegExp(`<html\\b[^>]*lang=["']${lang}["']`, 'i').test(html)) fail(`expected html lang=${lang}`);
+      if (extractCanonicalHref(html) !== origin + route) fail('canonical does not match route registry');
+      const expectedRoutes = Object.values(page.paths).filter(Boolean);
+      for (const className of ['lang-link', 'mobile-lang-link']) {
+        const hrefs = [...html.matchAll(/<a\b[^>]*>/gi)].map(match => match[0])
+          .filter(tag => extractAttr(tag, 'class').split(/\s+/).includes(className))
+          .map(tag => extractAttr(tag, 'href'));
+        if (hrefs.length !== expectedRoutes.length || expectedRoutes.some(path => !hrefs.includes(path))) fail(`incomplete/wrong ${className} equivalents`);
+      }
+      for (const [otherLang, otherRoute] of Object.entries(page.paths)) {
+        const tag = new RegExp(`<link\\b(?=[^>]*hreflang=["']${otherLang}["'])[^>]*>`, 'i').exec(html)?.[0];
+        if (otherRoute && (!tag || extractAttr(tag, 'href') !== origin + otherRoute)) fail(`missing/wrong reciprocal hreflang ${otherLang}`);
+        if (!otherRoute && tag) fail(`hreflang points to absent ${otherLang} page`);
+      }
+      if (lang !== 'fi') continue;
+      if (!sitemap.includes(`<loc>${origin + route}</loc>`)) fail('Finnish page absent from sitemap');
+      if (extractMetaContent(html, 'property', 'og:locale') !== 'fi_FI') fail('missing Finnish OG locale');
+      if (html.includes('/api/lead') && !/name=["']lang["'][^>]*value=["']fi["']/.test(html) && !/value=["']fi["'][^>]*name=["']lang["']/.test(html)) fail('Finnish lead form language missing');
+      const ld = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+      let match;
+      while ((match = ld.exec(html))) { try { JSON.parse(match[1]); } catch { fail('invalid Finnish JSON-LD'); } }
+      if (/<meta[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) fail('Finnish page unexpectedly noindex');
+    }
+  }
 }
 
 function toPosix(value) {

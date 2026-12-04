@@ -19,7 +19,8 @@ async function initGallery() {
         const viewText = {
             'et': 'Vaata',
             'ru': 'Смотреть',
-            'en': 'View'
+            'en': 'View',
+            'fi': 'Katso'
         }[lang] || 'Vaata';
 
         images.forEach((img, index) => {
@@ -35,7 +36,7 @@ async function initGallery() {
                    data-pswp-height="${img.height}" 
                    target="_blank">
                     <img src="${img.src}" 
-                         alt="${img.alt}" 
+                         alt="${(img.altByLanguage && img.altByLanguage[lang]) || img.alt}"
                          class="gallery-item__img" 
                          loading="lazy"
                          width="${img.width}"
@@ -95,6 +96,13 @@ async function initGallery() {
                 arrowPrevTitle: 'Previous (Arrow left)',
                 arrowNextTitle: 'Next (Arrow right)',
                 errorMsg: 'The image cannot be loaded'
+            },
+            'fi': {
+                closeTitle: 'Sulje (Esc)',
+                zoomTitle: 'Lähennä / loitonna',
+                arrowPrevTitle: 'Edellinen (nuoli vasemmalle)',
+                arrowNextTitle: 'Seuraava (nuoli oikealle)',
+                errorMsg: 'Kuvan lataaminen epäonnistui'
             }
         };
         const pswpLocale = pswpLocales[lang] || pswpLocales['et'];
@@ -124,7 +132,8 @@ async function initGallery() {
         const errorText = {
             'et': 'Galerii laadimine ebaõnnestus. Palun proovige hiljem uuesti.',
             'ru': 'Не удалось загрузить галерею. Повторите попытку позже.',
-            'en': 'Gallery loading failed. Please try again later.'
+            'en': 'Gallery loading failed. Please try again later.',
+            'fi': 'Gallerian lataaminen epäonnistui. Yritä myöhemmin uudelleen.'
         }[lang] || 'Galerii laadimine ebaõnnestus. Palun proovige hiljem uuesti.';
         const grid = document.getElementById('gallery-grid');
         if (grid) {

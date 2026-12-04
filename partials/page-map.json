@@ -1,0 +1,495 @@
+[
+  {
+    "pageId": "home",
+    "kind": "main",
+    "paths": {
+      "et": "/",
+      "ru": "/ru",
+      "en": "/en",
+      "fi": "/fi"
+    },
+    "files": {
+      "et": "index.html",
+      "ru": "ru/index.html",
+      "en": "en/index.html",
+      "fi": "fi/index.html"
+    },
+    "fiMode": "static"
+  },
+  {
+    "pageId": "services_index",
+    "kind": "main",
+    "paths": {
+      "et": "/teenused",
+      "ru": "/ru/uslugi",
+      "en": "/en/services",
+      "fi": "/fi/palvelut"
+    },
+    "files": {
+      "et": "teenused.html",
+      "ru": "ru/uslugi.html",
+      "en": "en/services.html",
+      "fi": "fi/palvelut.html"
+    },
+    "fiMode": "static"
+  },
+  {
+    "pageId": "prices",
+    "kind": "main",
+    "paths": {
+      "et": "/hinnad",
+      "ru": "/ru/tseny",
+      "en": "/en/prices",
+      "fi": "/fi/hinnasto"
+    },
+    "files": {
+      "et": "hinnad.html",
+      "ru": "ru/tseny.html",
+      "en": "en/prices.html",
+      "fi": "fi/hinnasto.html"
+    },
+    "fiMode": "static"
+  },
+  {
+    "pageId": "contact",
+    "kind": "main",
+    "paths": {
+      "et": "/kontakt",
+      "ru": "/ru/kontakt",
+      "en": "/en/contact",
+      "fi": "/fi/yhteystiedot"
+    },
+    "files": {
+      "et": "kontakt.html",
+      "ru": "ru/kontakt.html",
+      "en": "en/contact.html",
+      "fi": "fi/yhteystiedot.html"
+    },
+    "fiMode": "static"
+  },
+  {
+    "pageId": "about",
+    "kind": "main",
+    "paths": {
+      "et": "/meist",
+      "ru": "/ru/o-nas",
+      "en": "/en/about",
+      "fi": "/fi/meista"
+    },
+    "files": {
+      "et": "meist.html",
+      "ru": "ru/o-nas.html",
+      "en": "en/about.html",
+      "fi": "fi/meista.html"
+    },
+    "fiMode": "static"
+  },
+  {
+    "pageId": "gallery",
+    "kind": "main",
+    "paths": {
+      "et": "/galerii",
+      "ru": "/ru/galereya",
+      "en": "/en/gallery",
+      "fi": "/fi/galleria"
+    },
+    "files": {
+      "et": "galerii.html",
+      "ru": "ru/galereya.html",
+      "en": "en/gallery.html",
+      "fi": "fi/galleria.html"
+    },
+    "fiMode": "static"
+  },
+  {
+    "pageId": "privacy",
+    "kind": "main",
+    "paths": {
+      "et": "/privaatsus",
+      "ru": "/ru/privaatsus",
+      "en": null,
+      "fi": "/fi/tietosuoja"
+    },
+    "files": {
+      "et": "privaatsus/index.html",
+      "ru": "ru/privaatsus/index.html",
+      "en": null,
+      "fi": "fi/tietosuoja.html"
+    },
+    "fiMode": "static"
+  },
+  {
+    "pageId": "terms",
+    "kind": "main",
+    "paths": {
+      "et": "/tingimused",
+      "ru": "/ru/tingimused",
+      "en": "/en/tingimused",
+      "fi": "/fi/ehdot"
+    },
+    "files": {
+      "et": "tingimused.html",
+      "ru": "ru/tingimused.html",
+      "en": "en/tingimused.html",
+      "fi": "fi/ehdot.html"
+    },
+    "fiMode": "static"
+  },
+  {
+    "pageId": "general_repair",
+    "kind": "service",
+    "paths": {
+      "et": "/services/autoremont",
+      "ru": "/ru/services/autoremont",
+      "en": "/en/services/general-car-repair",
+      "fi": "/fi/palvelut/autokorjaus"
+    },
+    "files": {
+      "et": "services/autoremont.html",
+      "ru": "ru/services/autoremont.html",
+      "en": "en/services/general-car-repair.html",
+      "fi": "fi/palvelut/autokorjaus.html"
+    },
+    "fiMode": "generated"
+  },
+  {
+    "pageId": "maintenance",
+    "kind": "service",
+    "paths": {
+      "et": "/services/hooldus-diagnostika",
+      "ru": "/ru/services/tehobsluzhivanie-diagnostika",
+      "en": "/en/services/maintenance-diagnostics",
+      "fi": "/fi/palvelut/autohuolto"
+    },
+    "files": {
+      "et": "services/hooldus-diagnostika.html",
+      "ru": "ru/services/tehobsluzhivanie-diagnostika.html",
+      "en": "en/services/maintenance-diagnostics.html",
+      "fi": "fi/palvelut/autohuolto.html"
+    },
+    "fiMode": "generated"
+  },
+  {
+    "pageId": "diagnostics",
+    "kind": "service",
+    "paths": {
+      "et": "/services/diagnostika",
+      "ru": "/ru/services/diagnostika",
+      "en": "/en/services/diagnostics",
+      "fi": "/fi/palvelut/autodiagnostiikka"
+    },
+    "files": {
+      "et": "services/diagnostika.html",
+      "ru": "ru/services/diagnostika.html",
+      "en": "en/services/diagnostics.html",
+      "fi": "fi/palvelut/autodiagnostiikka.html"
+    },
+    "fiMode": "standalone"
+  },
+  {
+    "pageId": "engine",
+    "kind": "service",
+    "paths": {
+      "et": "/services/mootori-remont",
+      "ru": "/ru/services/remont-dvigatelya",
+      "en": "/en/services/engine-repair",
+      "fi": "/fi/palvelut/moottorin-korjaus"
+    },
+    "files": {
+      "et": "services/mootori-remont.html",
+      "ru": "ru/services/remont-dvigatelya.html",
+      "en": "en/services/engine-repair.html",
+      "fi": "fi/palvelut/moottorin-korjaus.html"
+    },
+    "fiMode": "generated"
+  },
+  {
+    "pageId": "suspension",
+    "kind": "service",
+    "paths": {
+      "et": "/services/veermiku-remont",
+      "ru": "/ru/services/remont-podveski",
+      "en": "/en/services/suspension-repair",
+      "fi": "/fi/palvelut/alustan-korjaus"
+    },
+    "files": {
+      "et": "services/veermiku-remont.html",
+      "ru": "ru/services/remont-podveski.html",
+      "en": "en/services/suspension-repair.html",
+      "fi": "fi/palvelut/alustan-korjaus.html"
+    },
+    "fiMode": "generated"
+  },
+  {
+    "pageId": "electrical",
+    "kind": "service",
+    "paths": {
+      "et": "/services/elektritood",
+      "ru": "/ru/services/elektrika",
+      "en": "/en/services/electrical-repair",
+      "fi": "/fi/palvelut/autosahkotyot"
+    },
+    "files": {
+      "et": "services/elektritood.html",
+      "ru": "ru/services/elektrika.html",
+      "en": "en/services/electrical-repair.html",
+      "fi": "fi/palvelut/autosahkotyot.html"
+    },
+    "fiMode": "generated"
+  },
+  {
+    "pageId": "ac",
+    "kind": "service",
+    "paths": {
+      "et": "/services/kliimahooldus",
+      "ru": "/ru/services/klimat-konditsioner",
+      "en": "/en/services/ac-service",
+      "fi": "/fi/palvelut/ilmastointihuolto"
+    },
+    "files": {
+      "et": "services/kliimahooldus.html",
+      "ru": "ru/services/klimat-konditsioner.html",
+      "en": "en/services/ac-service.html",
+      "fi": "fi/palvelut/ilmastointihuolto.html"
+    },
+    "fiMode": "generated"
+  },
+  {
+    "pageId": "pre_purchase",
+    "kind": "service",
+    "paths": {
+      "et": "/services/ostueelne-kontroll",
+      "ru": "/ru/services/proverka-pered-pokupkoy",
+      "en": "/en/services/pre-purchase-inspection",
+      "fi": "/fi/palvelut/ostotarkastus"
+    },
+    "files": {
+      "et": "services/ostueelne-kontroll.html",
+      "ru": "ru/services/proverka-pered-pokupkoy.html",
+      "en": "en/services/pre-purchase-inspection.html",
+      "fi": "fi/palvelut/ostotarkastus.html"
+    },
+    "fiMode": "generated"
+  },
+  {
+    "pageId": "tires",
+    "kind": "service",
+    "paths": {
+      "et": "/services/rehvitood",
+      "ru": "/ru/services/shinomontazh",
+      "en": "/en/services/tire-service",
+      "fi": "/fi/palvelut/rengaspalvelut"
+    },
+    "files": {
+      "et": "services/rehvitood.html",
+      "ru": "ru/services/shinomontazh.html",
+      "en": "en/services/tire-service.html",
+      "fi": "fi/palvelut/rengaspalvelut.html"
+    },
+    "fiMode": "generated"
+  },
+  {
+    "pageId": "exhaust",
+    "kind": "service",
+    "paths": {
+      "et": "/services/summutid-keevitus",
+      "ru": "/ru/services/glushiteli-svarka",
+      "en": "/en/services/exhaust-welding",
+      "fi": "/fi/palvelut/pakoputken-korjaus"
+    },
+    "files": {
+      "et": "services/summutid-keevitus.html",
+      "ru": "ru/services/glushiteli-svarka.html",
+      "en": "en/services/exhaust-welding.html",
+      "fi": "fi/palvelut/pakoputken-korjaus.html"
+    },
+    "fiMode": "generated"
+  },
+  {
+    "pageId": "welding",
+    "kind": "service",
+    "paths": {
+      "et": "/services/keevitustood",
+      "ru": "/ru/services/svarochnye-raboty",
+      "en": "/en/services/welding-works",
+      "fi": "/fi/palvelut/hitsaustyot"
+    },
+    "files": {
+      "et": "services/keevitustood.html",
+      "ru": "ru/services/svarochnye-raboty.html",
+      "en": "en/services/welding-works.html",
+      "fi": "fi/palvelut/hitsaustyot.html"
+    },
+    "fiMode": "generated"
+  },
+  {
+    "pageId": "timing",
+    "kind": "service",
+    "paths": {
+      "et": "/services/hammasrihma-ja-keti-vahetus",
+      "ru": "/ru/services/zamena-remnya-cepi-grm",
+      "en": "/en/services/timing-belt-chain-replacement",
+      "fi": "/fi/palvelut/jakohihnan-ja-jakoketjun-vaihto"
+    },
+    "files": {
+      "et": "services/hammasrihma-ja-keti-vahetus.html",
+      "ru": "ru/services/zamena-remnya-cepi-grm.html",
+      "en": "en/services/timing-belt-chain-replacement.html",
+      "fi": "fi/palvelut/jakohihnan-ja-jakoketjun-vaihto.html"
+    },
+    "fiMode": "generated"
+  },
+  {
+    "pageId": "oil_change",
+    "kind": "service",
+    "paths": {
+      "et": "/services/olivahetus",
+      "ru": "/ru/services/zamena-masla",
+      "en": "/en/services/oil-change",
+      "fi": "/fi/palvelut/oljynvaihto"
+    },
+    "files": {
+      "et": "services/olivahetus.html",
+      "ru": "ru/services/zamena-masla.html",
+      "en": "en/services/oil-change.html",
+      "fi": "fi/palvelut/oljynvaihto.html"
+    },
+    "fiMode": "generated"
+  },
+  {
+    "pageId": "transmission",
+    "kind": "service",
+    "paths": {
+      "et": "/services/kaigukastiremont",
+      "ru": "/ru/services/remont-kpp",
+      "en": "/en/services/transmission-repair",
+      "fi": "/fi/palvelut/vaihteiston-korjaus"
+    },
+    "files": {
+      "et": "services/kaigukastiremont.html",
+      "ru": "ru/services/remont-kpp.html",
+      "en": "en/services/transmission-repair.html",
+      "fi": "fi/palvelut/vaihteiston-korjaus.html"
+    },
+    "fiMode": "standalone"
+  },
+  {
+    "pageId": "manual_transmission",
+    "kind": "service",
+    "paths": {
+      "et": "/services/kasikasti-remont",
+      "ru": "/ru/services/remont-mkpp",
+      "en": "/en/services/manual-transmission-repair",
+      "fi": "/fi/palvelut/manuaalivaihteiston-korjaus"
+    },
+    "files": {
+      "et": "services/kasikasti-remont.html",
+      "ru": "ru/services/remont-mkpp.html",
+      "en": "en/services/manual-transmission-repair.html",
+      "fi": "fi/palvelut/manuaalivaihteiston-korjaus.html"
+    },
+    "fiMode": "standalone"
+  },
+  {
+    "pageId": "automatic_transmission",
+    "kind": "service",
+    "paths": {
+      "et": "/services/automaatkasti-remont",
+      "ru": "/ru/services/remont-akpp",
+      "en": "/en/services/automatic-transmission-repair",
+      "fi": "/fi/palvelut/automaattivaihteiston-korjaus"
+    },
+    "files": {
+      "et": "services/automaatkasti-remont.html",
+      "ru": "ru/services/remont-akpp.html",
+      "en": "en/services/automatic-transmission-repair.html",
+      "fi": "fi/palvelut/automaattivaihteiston-korjaus.html"
+    },
+    "fiMode": "standalone"
+  },
+  {
+    "pageId": "brakes",
+    "kind": "service",
+    "paths": {
+      "et": "/services/piduriklotside-vahetus",
+      "ru": "/ru/services/zamena-tormoznyh-kolodok",
+      "en": "/en/services/brake-pads-replacement",
+      "fi": "/fi/palvelut/jarruhuolto"
+    },
+    "files": {
+      "et": "services/piduriklotside-vahetus.html",
+      "ru": "ru/services/zamena-tormoznyh-kolodok.html",
+      "en": "en/services/brake-pads-replacement.html",
+      "fi": "fi/palvelut/jarruhuolto.html"
+    },
+    "fiMode": "standalone"
+  },
+  {
+    "pageId": "disc_brakes",
+    "kind": "service",
+    "paths": {
+      "et": "/services/ketaspidurite-remont",
+      "ru": "/ru/services/diskovye-tormoza",
+      "en": "/en/services/disc-brake-repair",
+      "fi": "/fi/palvelut/levyjarrujen-korjaus"
+    },
+    "files": {
+      "et": "services/ketaspidurite-remont.html",
+      "ru": "ru/services/diskovye-tormoza.html",
+      "en": "en/services/disc-brake-repair.html",
+      "fi": "fi/palvelut/levyjarrujen-korjaus.html"
+    },
+    "fiMode": "standalone"
+  },
+  {
+    "pageId": "drum_brakes",
+    "kind": "service",
+    "paths": {
+      "et": "/services/trummelpidurite-remont",
+      "ru": "/ru/services/barabannye-tormoza",
+      "en": "/en/services/drum-brake-repair",
+      "fi": "/fi/palvelut/rumpujarrujen-korjaus"
+    },
+    "files": {
+      "et": "services/trummelpidurite-remont.html",
+      "ru": "ru/services/barabannye-tormoza.html",
+      "en": "en/services/drum-brake-repair.html",
+      "fi": "fi/palvelut/rumpujarrujen-korjaus.html"
+    },
+    "fiMode": "standalone"
+  },
+  {
+    "pageId": "webasto",
+    "kind": "service",
+    "paths": {
+      "et": "/services/webasto-diagnostika",
+      "ru": "/ru/services/webasto",
+      "en": "/en/services/webasto-repair",
+      "fi": "/fi/palvelut/webasto-korjaus"
+    },
+    "files": {
+      "et": "services/webasto-diagnostika.html",
+      "ru": "ru/services/webasto.html",
+      "en": "en/services/webasto-repair.html",
+      "fi": "fi/palvelut/webasto-korjaus.html"
+    },
+    "fiMode": "standalone"
+  },
+  {
+    "pageId": "webasto_symptoms",
+    "kind": "service",
+    "paths": {
+      "et": "/services/webasto-sumptomid",
+      "ru": "/ru/services/webasto-simptomy",
+      "en": "/en/services/webasto-symptoms",
+      "fi": "/fi/palvelut/webasto-oireet-ja-vikakoodit"
+    },
+    "files": {
+      "et": "services/webasto-sumptomid.html",
+      "ru": "ru/services/webasto-simptomy.html",
+      "en": "en/services/webasto-symptoms.html",
+      "fi": "fi/palvelut/webasto-oireet-ja-vikakoodit.html"
+    },
+    "fiMode": "standalone"
+  }
+]

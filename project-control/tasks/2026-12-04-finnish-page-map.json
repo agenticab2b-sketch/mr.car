@@ -1,0 +1,720 @@
+{
+  "auditDate": "2026-12-04",
+  "timezone": "Europe/Tallinn",
+  "origin": "https://www.mrcar.ee",
+  "status": "proposal_not_runtime_config",
+  "note": "FI paths, modes and source candidates require review before implementation. This file does not create routes. Existing paths cover the repository sitemap, not a full live crawl. Source candidates are not language-approved translations.",
+  "existingSitemapCounts": {
+    "et": 29,
+    "ru": 29,
+    "en": 28,
+    "fi": 0,
+    "total": 86
+  },
+  "proposedFiCounts": {
+    "main": 8,
+    "service": 21,
+    "total": 29,
+    "generatedService": 12,
+    "standaloneService": 9
+  },
+  "proposedTotalSitemapCount": 115,
+  "pages": [
+    {
+      "pageId": "home",
+      "kind": "main",
+      "paths": {
+        "et": "/",
+        "ru": "/ru",
+        "en": "/en",
+        "fi": "/fi"
+      },
+      "existingFiles": {
+        "et": "index.html",
+        "ru": "ru/index.html",
+        "en": "en/index.html"
+      },
+      "fiFile": "fi/index.html",
+      "fiMode": "static",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/index.html",
+        "sha256": "85e02d235d7fa8b4fc4e14d703dc28699257deeb185418708db465c577d48c0e",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "services_index",
+      "kind": "main",
+      "paths": {
+        "et": "/teenused",
+        "ru": "/ru/uslugi",
+        "en": "/en/services",
+        "fi": "/fi/palvelut"
+      },
+      "existingFiles": {
+        "et": "teenused.html",
+        "ru": "ru/uslugi.html",
+        "en": "en/services.html"
+      },
+      "fiFile": "fi/palvelut.html",
+      "fiMode": "static",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/uslugi.html",
+        "sha256": "710c590c16633d3ad3b149cbdf3922a93f2ca7dc29e1ec1aaf0d7d9cf9d7bb77",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "prices",
+      "kind": "main",
+      "paths": {
+        "et": "/hinnad",
+        "ru": "/ru/tseny",
+        "en": "/en/prices",
+        "fi": "/fi/hinnasto"
+      },
+      "existingFiles": {
+        "et": "hinnad.html",
+        "ru": "ru/tseny.html",
+        "en": "en/prices.html"
+      },
+      "fiFile": "fi/hinnasto.html",
+      "fiMode": "static",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/tseny.html",
+        "sha256": "97f21524243d525e50d648cfdfb6c2b9217817e7c3ae2fbdc425a823de8975c7",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "contact",
+      "kind": "main",
+      "paths": {
+        "et": "/kontakt",
+        "ru": "/ru/kontakt",
+        "en": "/en/contact",
+        "fi": "/fi/yhteystiedot"
+      },
+      "existingFiles": {
+        "et": "kontakt.html",
+        "ru": "ru/kontakt.html",
+        "en": "en/contact.html"
+      },
+      "fiFile": "fi/yhteystiedot.html",
+      "fiMode": "static",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/kontakt.html",
+        "sha256": "13b9896b81f8cc83439291375c06fc374b0e8648647cf211c03ce5096cae91f5",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "about",
+      "kind": "main",
+      "paths": {
+        "et": "/meist",
+        "ru": "/ru/o-nas",
+        "en": "/en/about",
+        "fi": "/fi/meista"
+      },
+      "existingFiles": {
+        "et": "meist.html",
+        "ru": "ru/o-nas.html",
+        "en": "en/about.html"
+      },
+      "fiFile": "fi/meista.html",
+      "fiMode": "static",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/o-nas.html",
+        "sha256": "0f308ffee77fda6857bc696e5b2048e2c289327a3071d703f67ad06482928f67",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "gallery",
+      "kind": "main",
+      "paths": {
+        "et": "/galerii",
+        "ru": "/ru/galereya",
+        "en": "/en/gallery",
+        "fi": "/fi/galleria"
+      },
+      "existingFiles": {
+        "et": "galerii.html",
+        "ru": "ru/galereya.html",
+        "en": "en/gallery.html"
+      },
+      "fiFile": "fi/galleria.html",
+      "fiMode": "static",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/galereya.html",
+        "sha256": "9fc36a5e9abdb416b5bd9736761a301116f7fc296fb840906e1d578b6b91c29b",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "privacy",
+      "kind": "main",
+      "paths": {
+        "et": "/privaatsus",
+        "ru": "/ru/privaatsus",
+        "en": null,
+        "fi": "/fi/tietosuoja"
+      },
+      "existingFiles": {
+        "et": "privaatsus/index.html",
+        "ru": "ru/privaatsus/index.html",
+        "en": null
+      },
+      "fiFile": "fi/tietosuoja.html",
+      "fiMode": "static",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "et",
+        "file": "privaatsus/index.html",
+        "sha256": "9f8a0ba1b3876fb43c7c2c7cb2885ce14e4c34d17327bd488d2d418e45e1f3eb",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "terms",
+      "kind": "main",
+      "paths": {
+        "et": "/tingimused",
+        "ru": "/ru/tingimused",
+        "en": "/en/tingimused",
+        "fi": "/fi/ehdot"
+      },
+      "existingFiles": {
+        "et": "tingimused.html",
+        "ru": "ru/tingimused.html",
+        "en": "en/tingimused.html"
+      },
+      "fiFile": "fi/ehdot.html",
+      "fiMode": "static",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "et",
+        "file": "tingimused.html",
+        "sha256": "5b2478e3373703924e3dddfab95ad7534a93353e851e11568305d59110a33fb9",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "general_repair",
+      "kind": "service",
+      "paths": {
+        "et": "/services/autoremont",
+        "ru": "/ru/services/autoremont",
+        "en": "/en/services/general-car-repair",
+        "fi": "/fi/palvelut/autokorjaus"
+      },
+      "existingFiles": {
+        "et": "services/autoremont.html",
+        "ru": "ru/services/autoremont.html",
+        "en": "en/services/general-car-repair.html"
+      },
+      "fiFile": "fi/palvelut/autokorjaus.html",
+      "fiMode": "generated",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/autoremont.html",
+        "sha256": "03e3cde74adde143fab45e3d53df9a4eb4921eca7ca838d944ec0c82731ae444",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "maintenance",
+      "kind": "service",
+      "paths": {
+        "et": "/services/hooldus-diagnostika",
+        "ru": "/ru/services/tehobsluzhivanie-diagnostika",
+        "en": "/en/services/maintenance-diagnostics",
+        "fi": "/fi/palvelut/autohuolto"
+      },
+      "existingFiles": {
+        "et": "services/hooldus-diagnostika.html",
+        "ru": "ru/services/tehobsluzhivanie-diagnostika.html",
+        "en": "en/services/maintenance-diagnostics.html"
+      },
+      "fiFile": "fi/palvelut/autohuolto.html",
+      "fiMode": "generated",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/tehobsluzhivanie-diagnostika.html",
+        "sha256": "10ac29f280cccfaa995e886bd530e9898768e8d4f4ab4b24405b5a14cc70b5e9",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "diagnostics",
+      "kind": "service",
+      "paths": {
+        "et": "/services/diagnostika",
+        "ru": "/ru/services/diagnostika",
+        "en": "/en/services/diagnostics",
+        "fi": "/fi/palvelut/autodiagnostiikka"
+      },
+      "existingFiles": {
+        "et": "services/diagnostika.html",
+        "ru": "ru/services/diagnostika.html",
+        "en": "en/services/diagnostics.html"
+      },
+      "fiFile": "fi/palvelut/autodiagnostiikka.html",
+      "fiMode": "standalone",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/diagnostika.html",
+        "sha256": "ca2138a0c3004382896b0a5debb77525cfb19c58db49282d6b430adb625c86bc",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "engine",
+      "kind": "service",
+      "paths": {
+        "et": "/services/mootori-remont",
+        "ru": "/ru/services/remont-dvigatelya",
+        "en": "/en/services/engine-repair",
+        "fi": "/fi/palvelut/moottorin-korjaus"
+      },
+      "existingFiles": {
+        "et": "services/mootori-remont.html",
+        "ru": "ru/services/remont-dvigatelya.html",
+        "en": "en/services/engine-repair.html"
+      },
+      "fiFile": "fi/palvelut/moottorin-korjaus.html",
+      "fiMode": "generated",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/remont-dvigatelya.html",
+        "sha256": "2f9dfdf8eaeee46adffffb70338bd9e1e59b23f0c6fa75542428a7f311fd972b",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "suspension",
+      "kind": "service",
+      "paths": {
+        "et": "/services/veermiku-remont",
+        "ru": "/ru/services/remont-podveski",
+        "en": "/en/services/suspension-repair",
+        "fi": "/fi/palvelut/alustan-korjaus"
+      },
+      "existingFiles": {
+        "et": "services/veermiku-remont.html",
+        "ru": "ru/services/remont-podveski.html",
+        "en": "en/services/suspension-repair.html"
+      },
+      "fiFile": "fi/palvelut/alustan-korjaus.html",
+      "fiMode": "generated",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/remont-podveski.html",
+        "sha256": "2145aaeaf5d0408e08aba5f5ac5c3467cadb5a0bce43cc8ea13a41f208a5bc54",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "electrical",
+      "kind": "service",
+      "paths": {
+        "et": "/services/elektritood",
+        "ru": "/ru/services/elektrika",
+        "en": "/en/services/electrical-repair",
+        "fi": "/fi/palvelut/autosahkotyot"
+      },
+      "existingFiles": {
+        "et": "services/elektritood.html",
+        "ru": "ru/services/elektrika.html",
+        "en": "en/services/electrical-repair.html"
+      },
+      "fiFile": "fi/palvelut/autosahkotyot.html",
+      "fiMode": "generated",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/elektrika.html",
+        "sha256": "18651cc90fb78da0991effd84b26010e96530d322d1ca5b609e593a1ff84c4d2",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "ac",
+      "kind": "service",
+      "paths": {
+        "et": "/services/kliimahooldus",
+        "ru": "/ru/services/klimat-konditsioner",
+        "en": "/en/services/ac-service",
+        "fi": "/fi/palvelut/ilmastointihuolto"
+      },
+      "existingFiles": {
+        "et": "services/kliimahooldus.html",
+        "ru": "ru/services/klimat-konditsioner.html",
+        "en": "en/services/ac-service.html"
+      },
+      "fiFile": "fi/palvelut/ilmastointihuolto.html",
+      "fiMode": "generated",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/klimat-konditsioner.html",
+        "sha256": "38135d99132ec175a9f79f24522907620018f4735ccc53132f35442ac045c979",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "pre_purchase",
+      "kind": "service",
+      "paths": {
+        "et": "/services/ostueelne-kontroll",
+        "ru": "/ru/services/proverka-pered-pokupkoy",
+        "en": "/en/services/pre-purchase-inspection",
+        "fi": "/fi/palvelut/ostotarkastus"
+      },
+      "existingFiles": {
+        "et": "services/ostueelne-kontroll.html",
+        "ru": "ru/services/proverka-pered-pokupkoy.html",
+        "en": "en/services/pre-purchase-inspection.html"
+      },
+      "fiFile": "fi/palvelut/ostotarkastus.html",
+      "fiMode": "generated",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/proverka-pered-pokupkoy.html",
+        "sha256": "3f8e52a3bb54514d52df7016d7a2390b10026aebf2ca45311d1f516b79ee9b72",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "tires",
+      "kind": "service",
+      "paths": {
+        "et": "/services/rehvitood",
+        "ru": "/ru/services/shinomontazh",
+        "en": "/en/services/tire-service",
+        "fi": "/fi/palvelut/rengaspalvelut"
+      },
+      "existingFiles": {
+        "et": "services/rehvitood.html",
+        "ru": "ru/services/shinomontazh.html",
+        "en": "en/services/tire-service.html"
+      },
+      "fiFile": "fi/palvelut/rengaspalvelut.html",
+      "fiMode": "generated",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/shinomontazh.html",
+        "sha256": "92f0f43779a382b176ffe519de347b244a860c7e7acc19ed8735432dce36e5af",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "exhaust",
+      "kind": "service",
+      "paths": {
+        "et": "/services/summutid-keevitus",
+        "ru": "/ru/services/glushiteli-svarka",
+        "en": "/en/services/exhaust-welding",
+        "fi": "/fi/palvelut/pakoputken-korjaus"
+      },
+      "existingFiles": {
+        "et": "services/summutid-keevitus.html",
+        "ru": "ru/services/glushiteli-svarka.html",
+        "en": "en/services/exhaust-welding.html"
+      },
+      "fiFile": "fi/palvelut/pakoputken-korjaus.html",
+      "fiMode": "generated",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/glushiteli-svarka.html",
+        "sha256": "63ada067384d354135789d2e2fd17043523769df007f2d7ac5920a0229830f47",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "welding",
+      "kind": "service",
+      "paths": {
+        "et": "/services/keevitustood",
+        "ru": "/ru/services/svarochnye-raboty",
+        "en": "/en/services/welding-works",
+        "fi": "/fi/palvelut/hitsaustyot"
+      },
+      "existingFiles": {
+        "et": "services/keevitustood.html",
+        "ru": "ru/services/svarochnye-raboty.html",
+        "en": "en/services/welding-works.html"
+      },
+      "fiFile": "fi/palvelut/hitsaustyot.html",
+      "fiMode": "generated",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/svarochnye-raboty.html",
+        "sha256": "67ba022d9bba6409178f8cdcb0cf3f870e0a1c17ec76d7f4188dc6d559039652",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "timing",
+      "kind": "service",
+      "paths": {
+        "et": "/services/hammasrihma-ja-keti-vahetus",
+        "ru": "/ru/services/zamena-remnya-cepi-grm",
+        "en": "/en/services/timing-belt-chain-replacement",
+        "fi": "/fi/palvelut/jakohihnan-ja-jakoketjun-vaihto"
+      },
+      "existingFiles": {
+        "et": "services/hammasrihma-ja-keti-vahetus.html",
+        "ru": "ru/services/zamena-remnya-cepi-grm.html",
+        "en": "en/services/timing-belt-chain-replacement.html"
+      },
+      "fiFile": "fi/palvelut/jakohihnan-ja-jakoketjun-vaihto.html",
+      "fiMode": "generated",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/zamena-remnya-cepi-grm.html",
+        "sha256": "441ecf3b36d27ea7c126257f79121431bbe4e2728c3fc6cafd6fc4628c60b890",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "oil_change",
+      "kind": "service",
+      "paths": {
+        "et": "/services/olivahetus",
+        "ru": "/ru/services/zamena-masla",
+        "en": "/en/services/oil-change",
+        "fi": "/fi/palvelut/oljynvaihto"
+      },
+      "existingFiles": {
+        "et": "services/olivahetus.html",
+        "ru": "ru/services/zamena-masla.html",
+        "en": "en/services/oil-change.html"
+      },
+      "fiFile": "fi/palvelut/oljynvaihto.html",
+      "fiMode": "generated",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/zamena-masla.html",
+        "sha256": "31f26f9a2208545e1ed7877677db90338c6193489d56d0b8223e05297e792634",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "transmission",
+      "kind": "service",
+      "paths": {
+        "et": "/services/kaigukastiremont",
+        "ru": "/ru/services/remont-kpp",
+        "en": "/en/services/transmission-repair",
+        "fi": "/fi/palvelut/vaihteiston-korjaus"
+      },
+      "existingFiles": {
+        "et": "services/kaigukastiremont.html",
+        "ru": "ru/services/remont-kpp.html",
+        "en": "en/services/transmission-repair.html"
+      },
+      "fiFile": "fi/palvelut/vaihteiston-korjaus.html",
+      "fiMode": "standalone",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/remont-kpp.html",
+        "sha256": "20bc355a784f855e1139660fa7317367a2732e89e0cadb87c419956a11ad700c",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "manual_transmission",
+      "kind": "service",
+      "paths": {
+        "et": "/services/kasikasti-remont",
+        "ru": "/ru/services/remont-mkpp",
+        "en": "/en/services/manual-transmission-repair",
+        "fi": "/fi/palvelut/manuaalivaihteiston-korjaus"
+      },
+      "existingFiles": {
+        "et": "services/kasikasti-remont.html",
+        "ru": "ru/services/remont-mkpp.html",
+        "en": "en/services/manual-transmission-repair.html"
+      },
+      "fiFile": "fi/palvelut/manuaalivaihteiston-korjaus.html",
+      "fiMode": "standalone",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/remont-mkpp.html",
+        "sha256": "8e34546eff0dcdbe3863bec04058ef2536007973ad8df388e8b8c3b9f11ee475",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "automatic_transmission",
+      "kind": "service",
+      "paths": {
+        "et": "/services/automaatkasti-remont",
+        "ru": "/ru/services/remont-akpp",
+        "en": "/en/services/automatic-transmission-repair",
+        "fi": "/fi/palvelut/automaattivaihteiston-korjaus"
+      },
+      "existingFiles": {
+        "et": "services/automaatkasti-remont.html",
+        "ru": "ru/services/remont-akpp.html",
+        "en": "en/services/automatic-transmission-repair.html"
+      },
+      "fiFile": "fi/palvelut/automaattivaihteiston-korjaus.html",
+      "fiMode": "standalone",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/remont-akpp.html",
+        "sha256": "8d35eb9ca988d6bfb9233ad48e3b448a29d6505cdfac91b5b6aa0b9d1b0290b6",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "brakes",
+      "kind": "service",
+      "paths": {
+        "et": "/services/piduriklotside-vahetus",
+        "ru": "/ru/services/zamena-tormoznyh-kolodok",
+        "en": "/en/services/brake-pads-replacement",
+        "fi": "/fi/palvelut/jarruhuolto"
+      },
+      "existingFiles": {
+        "et": "services/piduriklotside-vahetus.html",
+        "ru": "ru/services/zamena-tormoznyh-kolodok.html",
+        "en": "en/services/brake-pads-replacement.html"
+      },
+      "fiFile": "fi/palvelut/jarruhuolto.html",
+      "fiMode": "standalone",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/zamena-tormoznyh-kolodok.html",
+        "sha256": "21ac9110afa487722536d7bca972ac294d49ce9006422df3d38487581b0062dd",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "disc_brakes",
+      "kind": "service",
+      "paths": {
+        "et": "/services/ketaspidurite-remont",
+        "ru": "/ru/services/diskovye-tormoza",
+        "en": "/en/services/disc-brake-repair",
+        "fi": "/fi/palvelut/levyjarrujen-korjaus"
+      },
+      "existingFiles": {
+        "et": "services/ketaspidurite-remont.html",
+        "ru": "ru/services/diskovye-tormoza.html",
+        "en": "en/services/disc-brake-repair.html"
+      },
+      "fiFile": "fi/palvelut/levyjarrujen-korjaus.html",
+      "fiMode": "standalone",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/diskovye-tormoza.html",
+        "sha256": "98be7d2a061d96504f86dc9bebcc5a155cfbfdde0e85610f69ef51ecf059c150",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "drum_brakes",
+      "kind": "service",
+      "paths": {
+        "et": "/services/trummelpidurite-remont",
+        "ru": "/ru/services/barabannye-tormoza",
+        "en": "/en/services/drum-brake-repair",
+        "fi": "/fi/palvelut/rumpujarrujen-korjaus"
+      },
+      "existingFiles": {
+        "et": "services/trummelpidurite-remont.html",
+        "ru": "ru/services/barabannye-tormoza.html",
+        "en": "en/services/drum-brake-repair.html"
+      },
+      "fiFile": "fi/palvelut/rumpujarrujen-korjaus.html",
+      "fiMode": "standalone",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/barabannye-tormoza.html",
+        "sha256": "d2d98215b2b75c106a9802eb7727d68a783ef2dbde86f7f08e5985344b99b682",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "webasto",
+      "kind": "service",
+      "paths": {
+        "et": "/services/webasto-diagnostika",
+        "ru": "/ru/services/webasto",
+        "en": "/en/services/webasto-repair",
+        "fi": "/fi/palvelut/webasto-korjaus"
+      },
+      "existingFiles": {
+        "et": "services/webasto-diagnostika.html",
+        "ru": "ru/services/webasto.html",
+        "en": "en/services/webasto-repair.html"
+      },
+      "fiFile": "fi/palvelut/webasto-korjaus.html",
+      "fiMode": "standalone",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "et",
+        "file": "services/webasto-diagnostika.html",
+        "sha256": "ee7b2ff5b4a621d9e27f01fc8cd4c545bceeb12791e23448fb58c137cb3cbdbf",
+        "approved": false
+      }
+    },
+    {
+      "pageId": "webasto_symptoms",
+      "kind": "service",
+      "paths": {
+        "et": "/services/webasto-sumptomid",
+        "ru": "/ru/services/webasto-simptomy",
+        "en": "/en/services/webasto-symptoms",
+        "fi": "/fi/palvelut/webasto-oireet-ja-vikakoodit"
+      },
+      "existingFiles": {
+        "et": "services/webasto-sumptomid.html",
+        "ru": "ru/services/webasto-simptomy.html",
+        "en": "en/services/webasto-symptoms.html"
+      },
+      "fiFile": "fi/palvelut/webasto-oireet-ja-vikakoodit.html",
+      "fiMode": "standalone",
+      "status": "planned",
+      "sourceCandidate": {
+        "language": "ru",
+        "file": "ru/services/webasto-simptomy.html",
+        "sha256": "18edc7d4c8a0f5501fdf316480e2bc38cdb52aac85b4ebc1403e6930920ba42b",
+        "approved": false
+      }
+    }
+  ]
+}

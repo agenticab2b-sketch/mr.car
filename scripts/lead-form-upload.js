@@ -349,6 +349,9 @@
         }
 
         showMessage(copy.success, false);
+        window.dataLayer = window.dataLayer || [];
+        const serviceId = document.querySelector('meta[name="service_id"]')?.content;
+        window.dataLayer.push({ event: 'lead_submit_success', page_language: language, ...(serviceId ? { service_id: serviceId } : {}) });
         form.reset();
         updateFileList(attachmentField.list, []);
         if (attachmentField.status) attachmentField.status.textContent = copy.noneSelected;

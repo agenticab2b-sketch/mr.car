@@ -340,8 +340,8 @@ function buildCustomerEmail(lang, name, carNumber, email, phone, message) {
     fi: {
       greeting: `Hei${nameGreeting}!`,
       para1: `Kiitos yhteydenotostasi. Pyyntösi on vastaanotettu ja käsittelemme sen pian.`,
-      labels: { car: "Autonumero", msg: "Viesti", email: "Sähköposti", phone: "Puhelin" },
-      para2: `Otamme sinuun yhteyttä 24 tunnin kuluessa — sähköpostitse tai puhelimitse, sen mukaan mitä yhteystietoja annoit.`,
+      labels: { car: "Rekisteritunnus", msg: "Viesti", email: "Sähköposti", phone: "Puhelinnumero" },
+      para2: `Otamme sinuun yhteyttä sähköpostitse tai puhelimitse antamiesi yhteystietojen perusteella.`,
       callLabel: `Jos haluat täydentää tietoja tai sinulla on kysyttävää, soita meille:`,
       closing: `Ystävällisin terveisin`
     }
@@ -501,6 +501,19 @@ exports.lead = onRequest({
   secrets: ["SMTP_PASS"]
 }, async (req, res) => {
 
+  const fi = String(req.body?.lang || "").trim().toLowerCase() === "fi";
+  const replyCopy = fi ? {
+    format: "Virheellinen pyyntömuoto.",
+    validation: "Täytä merkityt kentät.",
+    error: "Pyynnön lähettäminen epäonnistui. Yritä uudelleen.",
+    success: "Kiitos! Pyyntösi on lähetetty."
+  } : {
+    format: "Неверный формат запроса.",
+    validation: "Необходимо заполнить выделенные поля",
+    error: "Не удалось отправить заявку. Попробуйте ещё раз.",
+    success: "Спасибо! Заявка отправлена."
+  };
+
   if (req.method !== "POST") {
     return res.status(405).send("Method Not Allowed");
   }
@@ -509,7 +522,7 @@ exports.lead = onRequest({
     return res.status(415).json({
       success: false,
       type: "validation",
-      message: "Неверный формат запроса."
+      message: replyCopy.format
     });
   }
 
@@ -579,7 +592,7 @@ exports.lead = onRequest({
     return res.status(400).json({
       success: false,
       type: "validation",
-      message: "Необходимо заполнить выделенные поля",
+      message: replyCopy.validation,
       fields: invalidFields
     });
   }
@@ -609,7 +622,7 @@ exports.lead = onRequest({
     return res.status(500).json({
       success: false,
       type: "server",
-      message: "Не удалось отправить заявку. Попробуйте ещё раз."
+      message: replyCopy.error
     });
   }
 
@@ -671,7 +684,7 @@ exports.lead = onRequest({
 
     return res.status(200).json({
       success: true,
-      message: "Спасибо! Заявка отправлена.",
+      message: replyCopy.success,
       attachmentsAccepted: cleanAttachments.length
     });
 
@@ -680,7 +693,7 @@ exports.lead = onRequest({
     return res.status(500).json({
       success: false,
       type: "server",
-      message: "Не удалось отправить заявку. Попробуйте ещё раз."
+      message: replyCopy.error
     });
   }
 });

@@ -10,10 +10,12 @@ Vercel is not part of this project's deploy path and this repo should not be lin
 - ET is the default language at `/`
 - RU lives under `/ru/`
 - EN lives under `/en/`
+- FI lives under `/fi/` (29 pages)
 - service pages live under:
   - `/services/`
   - `/ru/services/`
   - `/en/services/`
+  - `/fi/palvelut/`
 
 This repository is the active source tree for the current static site. It is not a single-page app and it is not currently a Next.js app.
 
@@ -40,7 +42,8 @@ If a document conflicts with the actual shipped site code or Firebase configurat
 - `/` — default ET pages
 - `/ru/` — RU pages
 - `/en/` — EN pages
-- `/services/`, `/ru/services/`, `/en/services/` — service pages
+- `/fi/` — FI pages
+- `/services/`, `/ru/services/`, `/en/services/`, `/fi/palvelut/` — service pages
 - `/functions/` — Firebase Functions
 - `/scripts/` — utility scripts
 - `/partials/` — source fragments for generation/build work, not public runtime surface
@@ -60,7 +63,10 @@ These files are part of the live site surface and may be referenced directly by 
 - `ee/services-data.js`
 - `ru/services/services-data.js`
 - `en/services/services-data.js`
+- `fi/palvelut/services-data.js`
 - `scripts/services-filter.js`
+- `scripts/lead-form-upload.js`
+- `scripts/site-language.js`
 
 ### Maintained tooling
 
@@ -69,6 +75,9 @@ These scripts are retained intentionally and should be run only when a task expl
 - `.github/scripts/quality-gate.js`
 - `build.js`
 - `update-headers.js`
+- `scripts/localize-fi.py` — explicit Finnish translation authoring; see `partials/fi/README.md`
+
+`partials/page-map.json` is the route registry for equivalent pages, language switches and reciprocal hreflang. Finnish static pages and service data are authored with `python -X utf8 scripts/localize-fi.py render`, then `node build.js` generates service pages and synchronizes shared content. Run `node .github/scripts/quality-gate.js` locally after changes. Translation sources must be reviewed when source copy changes; a missing Finnish message fails rendering.
 
 Do not treat every retained script as part of the everyday workflow.
 
@@ -86,6 +95,8 @@ The repository root also contains many historical scripts such as:
 These are not the default workflow and should not be run casually. Treat them as legacy maintenance tooling unless a task explicitly calls for them and the scope is reviewed first.
 
 ## Deploy path
+
+Run CI or deploy only when the owner explicitly requests that specific action. Development and testing stay local until then.
 
 1. Work in a feature branch.
 2. Review before merge for routing, SEO-global, forms, Firebase, and deploy-related changes.

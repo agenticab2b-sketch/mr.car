@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const localeRoutes = require('./partials/site-locales');
 
 const partialsDir = path.join(__dirname, 'partials');
 if (!fs.existsSync(partialsDir)) fs.mkdirSync(partialsDir);
@@ -7,7 +8,8 @@ if (!fs.existsSync(partialsDir)) fs.mkdirSync(partialsDir);
 const langs = [
     { code: 'et', file: 'index.html' },
     { code: 'ru', file: 'ru/index.html' },
-    { code: 'en', file: 'en/index.html' }
+    { code: 'en', file: 'en/index.html' },
+    { code: 'fi', file: 'fi/index.html' }
 ];
 
 function getHeaderContent(html) {
@@ -113,6 +115,7 @@ for (const file of allHtmlFiles) {
     let langCode = 'et';
     if (relativePath.startsWith('ru/')) langCode = 'ru';
     else if (relativePath.startsWith('en/')) langCode = 'en';
+    else if (relativePath.startsWith('fi/')) langCode = 'fi';
 
     if (!partials[langCode]) continue;
 
@@ -129,6 +132,16 @@ for (const file of allHtmlFiles) {
     if (headerInfo) {
         html = html.substring(0, headerInfo.startIdx) + partials[langCode].header + html.substring(headerInfo.endIdx);
     }
+
+    const canonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)["']/i)?.[1];
+    const links = localeRoutes.languageLinks(canonical);
+    html = html.replace(/<a\b([^>]*)>[\s\S]*?<\/a>/g, (tag, attrs) => {
+        if (!/class="[^"]*\b(?:lang-link|mobile-lang-link)\b/.test(attrs)) return tag;
+        const href = attrs.match(/href="([^"]+)"/)?.[1];
+        const lang = localeRoutes.languages.find(l => l.href === href);
+        const equivalent = links.find(l => l.code === lang?.code);
+        return equivalent ? tag.replace(/href="[^"]+"/, `href="${equivalent.href}"`) : '';
+    });
 
     if (html !== oldHtml) {
         fs.writeFileSync(file, html, 'utf8');

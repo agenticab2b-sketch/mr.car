@@ -2,13 +2,12 @@
 /**
  * Mr.Car — Static Service Page Generator
  *
- * Reads services-data.js for each language (ET/RU/EN) and generates
+ * Reads services-data.js for each language (ET/RU/EN/FI) and generates
  * fully static HTML files for each service.
  *
  * Output:
- *   ee/services/{slug}.html  — 11 files
- *   ru/services/{slug}.html  — 11 files
- *   en/services/{slug}.html  — 11 files
+ *   services/{slug}.html, ru/services/{slug}.html, en/services/{slug}.html
+ *   fi/palvelut/{slug}.html
  *
  * Standalone service content is preserved via SKIP_FILES or a locale-specific
  * `standalone: true` service-data entry. Shared navigation can still be synced.
@@ -20,10 +19,16 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = __dirname;
+const localeRoutes = require('./partials/site-locales');
 const SR_ONLY_INLINE_STYLE = 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;';
-const GLOBAL_STYLE_VERSION = '9';
+const ASSET_VERSIONS = new Map([
+  '/style.css', '/gallery.js', '/scripts/services-filter.js',
+  '/scripts/lead-form-upload.js', '/scripts/site-language.js'
+].map(url => [url, crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, url.slice(1)))).digest('hex').slice(0, 12)]));
+const GLOBAL_STYLE_VERSION = ASSET_VERSIONS.get('/style.css');
 
 // Load partials
 const FORM_PARTIAL = fs.readFileSync(path.join(ROOT, 'partials/form.html'), 'utf8');
@@ -342,6 +347,7 @@ const LANGS = [
 ];
 
 // ─── Load services-data.js ────────────────────────────────────────────────────
+LANGS.push(require('./partials/fi/locale.json'));
 
 function loadServices(dataFile) {
   const filePath = path.join(ROOT, dataFile);
@@ -390,6 +396,7 @@ function toAbsoluteSiteUrl(assetPath) {
 }
 
 function getLangLocale(lang) {
+  if (lang === 'fi') return 'fi-FI';
   if (lang === 'ru') return 'ru-RU';
   if (lang === 'et') return 'et-EE';
   return 'en-US';
@@ -449,12 +456,14 @@ function buildServicesList(list) {
 }
 
 function getInPageNavLabel(lang) {
+  if (lang === 'fi') return 'Sivun sisältö';
   if (lang === 'ru') return 'Навигация по странице';
   if (lang === 'et') return 'Lehesisene navigeerimine';
   return 'Page navigation';
 }
 
 function getPricingLabels(lang) {
+  if (lang === 'fi') return { service: 'Palvelu', price: 'Hinta', price2: 'Osineen alkaen' };
   if (lang === 'ru') return { service: 'Услуга', price: 'Стоимость', price2: 'Под ключ от' };
   if (lang === 'et') return { service: 'Teenus', price: 'Hind', price2: 'Koos varuosadega alates' };
   return { service: 'Service', price: 'Price', price2: 'Turnkey from' };
@@ -615,12 +624,13 @@ function buildPricingRows(rows, labels, hasSecondPrice = false) {
           </tr>`).join('');
 }
 
-function buildReviewCards(reviews) {
+function buildReviewCards(reviews, lang) {
   if (!Array.isArray(reviews) || reviews.length === 0) return '';
   return `<div class="gb-reviews-grid">
         ${reviews.map(review => `<div class="gb-review-card">
           <div class="gb-review-card__stars">★★★★★</div>
           <div class="gb-review-card__text">${esc(review.text || '')}</div>
+          ${lang === 'fi' ? '<small class="review-translation">Käännetty venäjästä</small>' : ''}
           <div class="gb-review-card__author">
             <span class="gb-review-card__name">${esc(review.author || '')}</span>
             <span class="gb-review-card__car">${esc(review.car || '')}</span>
@@ -783,7 +793,7 @@ function renderDeepDiveContent(s, cfg) {
   const pricingLeadHtml = s.pricingLead ? renderPricingText(s.pricingLead, 'gb-pricing-lead') : '';
   const pricingNotes = Array.isArray(s.pricingNote) ? s.pricingNote : (s.pricingNote ? [s.pricingNote] : []);
   const pricingNotesHtml = pricingNotes.map(note => renderPricingText(note, 'gb-pricing-note')).join('\n        ');
-  const reviewCardsHtml = buildReviewCards(s.reviews || []);
+  const reviewCardsHtml = buildReviewCards(s.reviews || [], cfg.lang);
   const trustItemsHtml = buildTrustItems(s.trustItems || []);
   const faqHtml = buildFaqItems(s.faqItems || [], s.faqTitle || '');
   const articleHtml = buildArticle(s.article);
@@ -852,7 +862,7 @@ function renderDeepDiveContent(s, cfg) {
       ${reviewCardsHtml ? `<section id="reviews">
         <h3 class="gb-section-title">${esc(s.reviewsTitle || '')}</h3>
         ${s.ratingSummary ? `<div class="gb-rating-summary">
-          <div class="gb-rating-summary__score">${esc(s.ratingSummary.score || '')}</div>
+          <div class="gb-rating-summary__score">${esc(cfg.lang === 'fi' ? String(s.ratingSummary.score || '').replace('.', ',') : (s.ratingSummary.score || ''))}</div>
           <div class="gb-rating-summary__meta"><strong>${esc(s.ratingSummary.metaStrong || '')}</strong>${s.ratingSummary.metaText ? ` · ${esc(s.ratingSummary.metaText)}` : ''}</div>
         </div>` : ''}
         ${reviewCardsHtml}
@@ -1041,11 +1051,7 @@ function buildMobileMegaMenu(services, cfg) {
 }
 
 function getLanguageLinks() {
-  return [
-    { href: '/', code: 'et', flag: 'circle-flags:ee', title: 'Eesti keel' },
-    { href: '/ru', code: 'ru', flag: 'circle-flags:ru', title: 'Русский' },
-    { href: '/en', code: 'en', flag: 'circle-flags:en', title: 'English' }
-  ];
+  return localeRoutes.languages;
 }
 
 function buildDesktopLangs(cfg) {
@@ -1114,16 +1120,8 @@ function buildHeaderAndMobileMenu(services, cfg) {
 }
 
 function buildBreadcrumbs(s, cfg) {
-  const home = cfg.lang === 'ru'
-    ? { href: '/ru', label: 'Главная' }
-    : cfg.lang === 'en'
-      ? { href: '/en', label: 'Home' }
-      : { href: '/', label: 'Avaleht' };
-  const services = cfg.lang === 'ru'
-    ? { href: '/ru/uslugi', label: 'Услуги' }
-    : cfg.lang === 'en'
-      ? { href: '/en/services', label: 'Services' }
-      : { href: '/teenused', label: 'Teenused' };
+  const home = { href: cfg.prefix || '/', label: { et: 'Avaleht', ru: 'Главная', en: 'Home', fi: 'Etusivu' }[cfg.lang] };
+  const services = { href: cfg.navLinks[0].href, label: stripNavOrdinal(cfg.navLinks[0].label) };
 
   return `<nav aria-label="Breadcrumb" style="margin-top: var(--space-md); margin-bottom: var(--space-md);">
           <ol class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
@@ -1258,15 +1256,8 @@ function buildFooter(cfg) {
 }
 
 function buildHreflang(s, cfg) {
-  const eeSlug = s.allSlugs.ee;
-  const ruSlug = s.allSlugs.ru;
-  const enSlug = s.allSlugs.en;
-  return `
-    <link rel="canonical" href="${PROD_ORIGIN}${cfg.serviceBase}${s.slug}">
-    <link rel="alternate" hreflang="et" href="${PROD_ORIGIN}/services/${eeSlug}">
-    <link rel="alternate" hreflang="ru" href="${PROD_ORIGIN}/ru/services/${ruSlug}">
-    <link rel="alternate" hreflang="en" href="${PROD_ORIGIN}/en/services/${enSlug}">
-    <link rel="alternate" hreflang="x-default" href="${PROD_ORIGIN}/services/${eeSlug}">`;
+  const url = `${PROD_ORIGIN}${cfg.serviceBase}${s.slug}`;
+  return `\n    <link rel="canonical" href="${url}">\n  ${localeRoutes.hreflangHtml(url, PROD_ORIGIN)}`;
 }
 
 function readTextIfExists(filePath) {
@@ -1332,7 +1323,7 @@ function buildJsonLd(s, cfg, articleDates = {}) {
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "08:00",
+          "opens": "09:00",
           "closes": "18:00"
         },
         "geo": { "@type": "GeoCoordinates", "latitude": 59.4428, "longitude": 24.7367 }
@@ -1347,6 +1338,10 @@ function buildJsonLd(s, cfg, articleDates = {}) {
       }
     ]
   };
+
+  if (cfg.lang === 'fi') {
+    ld['@graph'].push({ '@type': 'WebPage', '@id': canonicalUrl + '#webpage', url: canonicalUrl, name: s.heroTitle, inLanguage: 'fi' });
+  }
 
   if (Array.isArray(s.faqItems) && s.faqItems.length > 0) {
     ld["@graph"].push({
@@ -1378,10 +1373,52 @@ function buildJsonLd(s, cfg, articleDates = {}) {
   return JSON.stringify(ld, null, 2);
 }
 
+function prepareLocaleMetadata(source, lang) {
+    const canonical = getCanonicalHref(source);
+    const page = localeRoutes.pageForPath(canonical);
+    if (!canonical || !page) return source;
+    // Hosting caches JS/CSS for a year; content versions deliver locale changes
+    // to returning visitors as soon as the refreshed HTML is fetched.
+    source = source.replace(/(\b(?:src|href)=["'])(\/[^"'?#]+)(?:\?[^"']*)?(["'])/g, (tag, start, url, end) =>
+      ASSET_VERSIONS.has(url) ? `${start}${url}?v=${ASSET_VERSIONS.get(url)}${end}` : tag);
+    const serviceMeta = `<meta name="service_id" content="${esc(page.pageId)}">`;
+    if (page.kind === 'service' && !/name=["']service_id["']/.test(source)) source = source.replace('</head>', `  ${serviceMeta}\n</head>`);
+    let next = source.replace(/\s*<link\b(?=[^>]*\bhreflang=["'])[^>]*>/gi, '');
+    next = next.replace(/(<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>)/i, `$1\n  ${localeRoutes.hreflangHtml(canonical, PROD_ORIGIN)}`);
+    if (lang === 'fi') {
+      if (!/property=["']og:locale["']/.test(next)) next = next.replace('</head>', '  <meta property="og:locale" content="fi_FI">\n</head>');
+      next = next.replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi, (script, json) => {
+        const data = JSON.parse(json);
+        const visit = value => {
+          if (!value || typeof value !== 'object') return;
+          const types = Array.isArray(value['@type']) ? value['@type'] : [value['@type']];
+          if (types.some(type => ['WebPage', 'Article', 'FAQPage'].includes(type))) value.inLanguage = 'fi';
+          for (const item of Object.values(value)) if (typeof item === 'object') visit(item);
+        };
+        visit(data);
+        return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n  </script>`;
+      });
+    }
+    const analyticsTag = `<script src="/scripts/site-language.js?v=${ASSET_VERSIONS.get('/scripts/site-language.js')}" defer></script>`;
+    if (!next.includes('/scripts/site-language.js')) next = next.replace('</body>', `  ${analyticsTag}\n</body>`);
+    return next;
+}
+
+function syncLocaleMetadata() {
+  let updated = 0;
+  for (const filePath of collectFooterTargetFiles()) {
+    const source = fs.readFileSync(filePath, 'utf8');
+    const next = prepareLocaleMetadata(source, detectLangFromPath(path.relative(ROOT, filePath)));
+    if (next !== source) { fs.writeFileSync(filePath, next, 'utf8'); updated++; }
+  }
+  return updated;
+}
+
 function detectLangFromPath(relPath) {
   const normalized = relPath.replace(/\\/g, '/').toLowerCase();
   const fileName = path.basename(normalized);
 
+  if (normalized.startsWith('fi/')) return 'fi';
   if (normalized.startsWith('en/') || fileName === 'temp_en.html') return 'en';
   if (normalized.startsWith('ru/') || fileName === 'temp_ru.html') return 'ru';
   return 'et';
@@ -1393,6 +1430,7 @@ function collectFooterTargetFiles() {
     { dir: path.join(ROOT, 'services'), recursive: true },
     { dir: path.join(ROOT, 'en'), recursive: true },
     { dir: path.join(ROOT, 'ru'), recursive: true },
+    { dir: path.join(ROOT, 'fi'), recursive: true },
     { dir: path.join(ROOT, 'privaatsus'), recursive: true }
   ];
 
@@ -1410,6 +1448,7 @@ function collectFooterTargetFiles() {
       }
 
       if (entry.isFile() && entry.name.toLowerCase().endsWith('.html')) {
+        if (/^temp_/.test(entry.name)) continue;
         files.add(fullPath);
       }
     }
@@ -1515,22 +1554,16 @@ function ensureMobileMenuScript(html) {
   return html.replace(/<\/body>/i, `${buildMobileMenuScript()}\n</body>`);
 }
 
-function localizeDiagnosticsLanguageLinks(navHtml, source) {
+function localizeLanguageLinks(navHtml, source) {
   const canonical = getCanonicalHref(source);
-  const paths = {
-    '/': '/services/diagnostika',
-    '/ru': '/ru/services/diagnostika',
-    '/en': '/en/services/diagnostics'
-  };
-  // Keep the diagnostics language switch on the same service in all three locales.
-  // Other pages and the shared navigation partials retain their existing links.
-  if (!Object.values(paths).some(p => canonical === `${PROD_ORIGIN}${p}`)) return navHtml;
-  return navHtml.replace(/<a\b([^>]*)>/g, (tag, attrs) => {
+  const paths = new Map(localeRoutes.languageLinks(canonical).map(lang => [localeRoutes.languages.find(l => l.code === lang.code).href, lang.href]));
+  return navHtml.replace(/<a\b([^>]*)>[\s\S]*?<\/a>/g, (tag, attrs) => {
     const classes = attrs.match(/\bclass="([^"]+)"/)?.[1]?.split(/\s+/) || [];
     if (!classes.includes('lang-link') && !classes.includes('mobile-lang-link')) return tag;
     const href = attrs.match(/\bhref="([^"]+)"/)?.[1];
-    return paths[href] ? tag.replace(/\bhref="[^"]+"/, `href="${paths[href]}"`) : tag;
-  });
+    if (!paths.has(href)) return '';
+    return tag.replace(/\bhref="[^"]+"/, `href="${paths.get(href)}"`);
+  }).replace(/^[ \t]+$/gm, '');
 }
 
 function syncGlobalNavigation() {
@@ -1551,7 +1584,7 @@ function syncGlobalNavigation() {
     if (!cfg || !sharedNavHtml) continue;
 
     const source = fs.readFileSync(filePath, 'utf8');
-    const navHtml = localizeDiagnosticsLanguageLinks(sharedNavHtml, source);
+    const navHtml = localizeLanguageLinks(sharedNavHtml, source);
 
     const [headerHtml, mobileMenuHtml] = navHtml.split(/\n\n  <!-- MOBILE MENU -->\n/);
     if (!headerHtml || !mobileMenuHtml) continue;
@@ -1595,7 +1628,8 @@ function syncGlobalNavigation() {
 const SERVICES_INDEX_FILES = {
   et: 'teenused.html',
   ru: 'ru/uslugi.html',
-  en: 'en/services.html'
+  en: 'en/services.html',
+  fi: 'fi/palvelut.html'
 };
 
 function compactText(value) {
@@ -1603,6 +1637,7 @@ function compactText(value) {
 }
 
 function serviceIndexCtaLabel(lang) {
+  if (lang === 'fi') return 'Lue lisää';
   if (lang === 'ru') return 'Подробнее';
   if (lang === 'en') return 'Read More';
   return 'Loe edasi';
@@ -1621,6 +1656,7 @@ function serviceListingGroup(service) {
     service.category,
     service.navTitle,
     service.heroTitle
+    , service.allSlugs?.ee
   ].join(' ')).toLowerCase();
 
   if (/webasto|kliim|climate|кондиц|климат|ac-service/.test(haystack)) return 'climate';
@@ -1755,6 +1791,11 @@ function syncHomepagePricing() {
       ['Engine oil and oil filter change', 'Labour; oil and filter charged separately'],
       ['Webasto diagnostics', 'Computer diagnostics and technical inspection'],
       ['Fault code reading and clearing', 'Fixed price']
+    ],
+    fi: [
+      ['Moottoriöljyn ja öljynsuodattimen vaihto', 'Työ; öljy ja suodatin veloitetaan erikseen'],
+      ['Webasto-diagnostiikka', 'Tietokonediagnostiikka ja tekninen tarkastus'],
+      ['Vikakoodien luku ja poisto', 'Kiinteä hinta']
     ]
   };
   let updated = 0;
@@ -1768,7 +1809,7 @@ function syncHomepagePricing() {
     // 25 EUR service published on the reviewed diagnostics pages.
     const formatPrice = (amount, from = false) => cfg.lang === 'en'
       ? `${from ? 'from ' : ''}€${amount}`
-      : `${from ? (cfg.lang === 'ru' ? 'от ' : 'alates ') : ''}${amount} €`;
+      : `${from ? ({ ru: 'от ', fi: 'alkaen ', et: 'alates ' }[cfg.lang]) : ''}${amount} €`;
     const prices = [formatPrice(oilPrice), formatPrice(45, true), formatPrice(25)];
     const cards = copy[cfg.lang].map(([title, note], index) => `                <div class="pricing-item">
                     <span class="pricing-item__service">${esc(title)}</span>
@@ -1994,7 +2035,7 @@ function renderPage(s, services, cfg, articleDates = {}) {
   const ogImage = toAbsoluteSiteUrl(s.heroImage) || `${PROD_ORIGIN}/android-chrome-512x512.png`;
 
   const sidebarHtml = buildSidebar(services, s.slug, cfg);
-  const headerAndMobileMenuHtml = buildHeaderAndMobileMenu(services, cfg);
+  const headerAndMobileMenuHtml = localizeLanguageLinks(buildHeaderAndMobileMenu(services, cfg), `<link rel="canonical" href="${canonicalUrl}">`);
   const breadcrumbsHtml = buildBreadcrumbs(s, cfg);
   const hreflangHtml = buildHreflang(s, cfg);
   const jsonLd = buildJsonLd(s, cfg, articleDates);
@@ -2386,12 +2427,12 @@ for (const cfg of LANGS) {
       dateModified: (s.articleSchema && s.articleSchema.dateModified) || existingArticleDates.dateModified || existingArticleDates.datePublished || TODAY
     };
 
-    let html = normalizeGeneratedHtml(normalizeContactDetails(renderPage(s, services, cfg, articleDates), cfg));
+    let html = prepareLocaleMetadata(normalizeGeneratedHtml(normalizeContactDetails(renderPage(s, services, cfg, articleDates), cfg)), cfg.lang);
     const contentChanged = !existingHtml || normalizeArticleDatesInHtml(existingHtml) !== normalizeArticleDatesInHtml(html);
 
     if (contentChanged && !(s.articleSchema && s.articleSchema.dateModified)) {
       articleDates.dateModified = TODAY;
-      html = normalizeGeneratedHtml(normalizeContactDetails(renderPage(s, services, cfg, articleDates), cfg));
+      html = prepareLocaleMetadata(normalizeGeneratedHtml(normalizeContactDetails(renderPage(s, services, cfg, articleDates), cfg)), cfg.lang);
     }
 
     if (contentChanged) {
@@ -2434,6 +2475,7 @@ process.stdout.write(`✅ Shared HTML patterns synced in ${totalSharedHtmlSynced
 
 const totalHomepagePricingSynced = syncHomepagePricing();
 process.stdout.write(`✅ Homepage pricing synced in ${totalHomepagePricingSynced} files.\n`);
+process.stdout.write(`✅ Locale metadata synced in ${syncLocaleMetadata()} files.\n`);
 
 // ─── Update sitemap.xml ───────────────────────────────────────────────────────
 
@@ -2541,6 +2583,8 @@ const sitemapEntries = [
   ...buildServiceSitemapPaths(ruServices, '/ru/services/', STATIC_SERVICE_SITEMAP_PATHS.ru)
     .map(relativePath => sitemapUrl(staticPathToUrl(relativePath), '0.8', 'weekly', resolveSitemapLastmod(staticPathToUrl(relativePath)))),
   ...buildServiceSitemapPaths(enServices, '/en/services/', STATIC_SERVICE_SITEMAP_PATHS.en)
+    .map(relativePath => sitemapUrl(staticPathToUrl(relativePath), '0.8', 'weekly', resolveSitemapLastmod(staticPathToUrl(relativePath)))),
+  ...localeRoutes.pages.map(page => page.paths.fi).filter(Boolean)
     .map(relativePath => sitemapUrl(staticPathToUrl(relativePath), '0.8', 'weekly', resolveSitemapLastmod(staticPathToUrl(relativePath))))
 ];
 

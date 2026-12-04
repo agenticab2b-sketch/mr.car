@@ -13,6 +13,8 @@ This file stores the current working truth about the site structure.
 - ET is the default language at `/`
 - RU lives under `/ru/`
 - EN lives under `/en/`
+- FI lives under `/fi/`; services use `/fi/palvelut/`
+- `partials/page-map.json` maps 29 page groups to their available languages; EN privacy is absent and is not advertised as an equivalent.
 
 ## Main content areas observed in the repository
 
@@ -29,6 +31,7 @@ This file stores the current working truth about the site structure.
 - `services/`
 - `ru/`
 - `en/`
+- `fi/`
 - `.github/`
 - `partials/`
 - `functions/`
@@ -39,7 +42,7 @@ This file stores the current working truth about the site structure.
 
 - ET remains the default language root
 - localized pages should stay structurally aligned where practical
-- new transmission pages should be implemented in ET first, then adapted to RU and EN after ET approval
+- new transmission pages should be implemented in ET first, then adapted to RU, EN and FI after ET approval
 - service-page expansion should follow an approved page map before bulk generation
 - the existing global service sidebar remains the default sidebar across service pages
 - transmission-only internal navigation may be added inside gearbox / AKPP pages without changing the global sidebar pattern

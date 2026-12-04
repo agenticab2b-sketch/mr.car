@@ -1,0 +1,123 @@
+{
+  "lang": "fi",
+  "prefix": "/fi",
+  "dir": "fi/palvelut",
+  "dataFile": "fi/palvelut/services-data.js",
+  "navLinks": [
+    {
+      "href": "/fi/palvelut",
+      "label": "[01] Palvelut"
+    },
+    {
+      "href": "/fi/meista",
+      "label": "[02] Tietoa meistä"
+    },
+    {
+      "href": "/fi/hinnasto",
+      "label": "[03] Hinnasto"
+    },
+    {
+      "href": "/fi/yhteystiedot",
+      "label": "[04] Yhteystiedot"
+    },
+    {
+      "href": "/fi/galleria",
+      "label": "[05] Galleria"
+    }
+  ],
+  "phone": "+372 5646 1210",
+  "phoneHref": "+37256461210",
+  "menuOpenLabel": "Avaa valikko",
+  "menuCloseLabel": "Sulje valikko",
+  "mobileNavLabel": "Mobiilivalikko",
+  "heroMetaLabel": "/// Mr.Car Autokorjaamo",
+  "fabTriggerLabel": "Ota yhteyttä",
+  "headerCtaLabel": "Lähetä pyyntö",
+  "headerCtaHref": "/fi/yhteystiedot",
+  "bookLabel": "Pyydä huoltoaikaa",
+  "fabCall": "Soita",
+  "fabBook": "Pyydä huoltoaikaa",
+  "formSubmit": "Lähetä pyyntö",
+  "formMeta": "Pyydä huoltoaikaa",
+  "formSending": "Lähetetään...",
+  "formLabels": {
+    "name": "Nimi",
+    "carNumber": "Rekisteritunnus*",
+    "email": "Sähköposti*",
+    "phone": "Puhelinnumero",
+    "message": "Viesti*"
+  },
+  "formPlaceholder": {
+    "name": "Nimesi",
+    "carNumber": "ABC-123",
+    "email": "nimi@esimerkki.fi",
+    "phone": "+358 ... / +372 ...",
+    "message": "Kuvaile ongelmaa..."
+  },
+  "formValidation": "Täytä kaikki pakolliset kentät",
+  "formError": "Pyynnön lähettäminen epäonnistui. Yritä uudelleen.",
+  "formSuccess": "Kiitos! Pyyntösi on lähetetty.",
+  "contactPeopleLabel": "Asiakaspalvelu",
+  "contactPeople": [
+    {
+      "name": "Asiakaspalvelu",
+      "phone": "+372 5646 1210",
+      "phoneHref": "+37256461210"
+    }
+  ],
+  "sidebarTitle": "Valitse palvelu",
+  "otherLangs": [
+    {
+      "href": "/",
+      "code": "ET",
+      "flag": "circle-flags:ee",
+      "title": "Eesti keel"
+    },
+    {
+      "href": "/ru",
+      "code": "RU",
+      "flag": "circle-flags:ru",
+      "title": "Русский"
+    },
+    {
+      "href": "/en",
+      "code": "EN",
+      "flag": "circle-flags:en",
+      "title": "English"
+    }
+  ],
+  "selfLang": {
+    "href": "/fi",
+    "flag": "circle-flags:fi",
+    "title": "Suomi"
+  },
+  "mapLabel": "Kopli 82a, Tallinn",
+  "mapTranslations": {
+    "meta": "Näin löydät meidät",
+    "title": "Olemme lähellä",
+    "addressLabel": "Osoite",
+    "hoursLabel": "Aukioloajat",
+    "phoneLabel": "Puhelin",
+    "emailLabel": "Sähköposti",
+    "openBtn": "Avaa kartta",
+    "iframeTitle": "Mr.Car kartalla",
+    "iframeLabel": "Mr.Carin sijainti kartalla"
+  },
+  "hreflangSelf": "fi",
+  "serviceBase": "/fi/palvelut/",
+  "ruServiceBase": "/ru/services/",
+  "enServiceBase": "/en/services/",
+  "footer": {
+    "contacts": "Yhteystiedot",
+    "details": "Yritystiedot",
+    "hours": "Aukioloajat",
+    "workdays": "Maanantai–perjantai",
+    "weekend": "Lauantai–sunnuntai",
+    "closed": "Suljettu",
+    "vatLabel": "ALV-tunniste",
+    "privacy": "Tietosuojaseloste",
+    "privacyHref": "/fi/tietosuoja",
+    "terms": "Yleiset ehdot",
+    "termsHref": "/fi/ehdot"
+  }
+}
