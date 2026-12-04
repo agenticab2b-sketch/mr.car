@@ -1,0 +1,1004 @@
+{
+  "hosting": {
+    "version": "projects/mrcar-473416/sites/mrcar-473416/versions/3ae87c120fb2ae71",
+    "releasedAt": "2026-12-04T20:44:31.299Z",
+    "files": "373"
+  },
+  "fullSiteCheck": {
+    "checkedAtUtc": "2026-12-04T20:42:57Z",
+    "pagesChecked": 115,
+    "fiPages": 29,
+    "pageErrors": [],
+    "sitemap": {
+      "status": 200,
+      "total": 115,
+      "fiIncluded": true
+    },
+    "robots": {
+      "status": 200,
+      "body": "User-agent: *\nDisallow:\nSitemap: https://www.mrcar.ee/sitemap.xml\n"
+    },
+    "missingPageStatus": 404,
+    "assets": [
+      {
+        "path": "/style.css",
+        "status": 200,
+        "releaseBytesMatch": true
+      },
+      {
+        "path": "/gallery.js",
+        "status": 200,
+        "releaseBytesMatch": true
+      },
+      {
+        "path": "/gallery-data.json",
+        "status": 200,
+        "releaseBytesMatch": true
+      },
+      {
+        "path": "/scripts/services-filter.js",
+        "status": 200,
+        "releaseBytesMatch": true
+      },
+      {
+        "path": "/scripts/lead-form-upload.js",
+        "status": 200,
+        "releaseBytesMatch": true
+      },
+      {
+        "path": "/scripts/site-language.js",
+        "status": 200,
+        "releaseBytesMatch": true
+      }
+    ],
+    "leadValidation": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "type": "validation",
+        "message": "Täytä merkityt kentät.",
+        "fields": [
+          "name",
+          "carNumber",
+          "email",
+          "message"
+        ]
+      },
+      "mailSent": false
+    },
+    "pages": [
+      {
+        "route": "/",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/teenused",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/uslugi",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/hinnad",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/tseny",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/prices",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/hinnasto",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/kontakt",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/kontakt",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/contact",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/yhteystiedot",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/meist",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/o-nas",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/about",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/meista",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/galerii",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/galereya",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/gallery",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/galleria",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/privaatsus",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/privaatsus",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/tietosuoja",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/tingimused",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/tingimused",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/tingimused",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/ehdot",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/autoremont",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/autoremont",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/general-car-repair",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/autokorjaus",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/hooldus-diagnostika",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/tehobsluzhivanie-diagnostika",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/maintenance-diagnostics",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/autohuolto",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/diagnostika",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/diagnostika",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/diagnostics",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/autodiagnostiikka",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/mootori-remont",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/remont-dvigatelya",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/engine-repair",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/moottorin-korjaus",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/veermiku-remont",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/remont-podveski",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/suspension-repair",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/alustan-korjaus",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/elektritood",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/elektrika",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/electrical-repair",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/autosahkotyot",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/kliimahooldus",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/klimat-konditsioner",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/ac-service",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/ilmastointihuolto",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/ostueelne-kontroll",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/proverka-pered-pokupkoy",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/pre-purchase-inspection",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/ostotarkastus",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/rehvitood",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/shinomontazh",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/tire-service",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/rengaspalvelut",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/summutid-keevitus",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/glushiteli-svarka",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/exhaust-welding",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/pakoputken-korjaus",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/keevitustood",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/svarochnye-raboty",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/welding-works",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/hitsaustyot",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/hammasrihma-ja-keti-vahetus",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/zamena-remnya-cepi-grm",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/timing-belt-chain-replacement",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/jakohihnan-ja-jakoketjun-vaihto",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/olivahetus",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/zamena-masla",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/oil-change",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/oljynvaihto",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/kaigukastiremont",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/remont-kpp",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/transmission-repair",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/vaihteiston-korjaus",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/kasikasti-remont",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/remont-mkpp",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/manual-transmission-repair",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/manuaalivaihteiston-korjaus",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/automaatkasti-remont",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/remont-akpp",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/automatic-transmission-repair",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/automaattivaihteiston-korjaus",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/piduriklotside-vahetus",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/zamena-tormoznyh-kolodok",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/brake-pads-replacement",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/jarruhuolto",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/ketaspidurite-remont",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/diskovye-tormoza",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/disc-brake-repair",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/levyjarrujen-korjaus",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/trummelpidurite-remont",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/barabannye-tormoza",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/drum-brake-repair",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/rumpujarrujen-korjaus",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/webasto-diagnostika",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/webasto",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/webasto-repair",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/webasto-korjaus",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/services/webasto-sumptomid",
+        "lang": "et",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/ru/services/webasto-simptomy",
+        "lang": "ru",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/en/services/webasto-symptoms",
+        "lang": "en",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      },
+      {
+        "route": "/fi/palvelut/webasto-oireet-ja-vikakoodit",
+        "lang": "fi",
+        "status": 200,
+        "releaseBytesMatch": true,
+        "errors": []
+      }
+    ]
+  },
+  "finalFiCheck": [
+    {
+      "url": "https://www.mrcar.ee/fi",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/hinnasto",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/yhteystiedot",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/meista",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/galleria",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/tietosuoja",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/ehdot",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/autokorjaus",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/autohuolto",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/autodiagnostiikka",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/moottorin-korjaus",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/alustan-korjaus",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/autosahkotyot",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/ilmastointihuolto",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/ostotarkastus",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/rengaspalvelut",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/pakoputken-korjaus",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/hitsaustyot",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/jakohihnan-ja-jakoketjun-vaihto",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/oljynvaihto",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/vaihteiston-korjaus",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/manuaalivaihteiston-korjaus",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/automaattivaihteiston-korjaus",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/jarruhuolto",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/levyjarrujen-korjaus",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/rumpujarrujen-korjaus",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/webasto-korjaus",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/fi/palvelut/webasto-oireet-ja-vikakoodit",
+      "status": 200
+    },
+    {
+      "url": "https://www.mrcar.ee/.local-hosting/brake-hero-check.png",
+      "status": 404
+    },
+    {
+      "url": "https://www.mrcar.ee/.playwright-mcp/release-test.log",
+      "status": 404
+    }
+  ],
+  "gitHubPush": "blocked_by_automatic_approval_review_pending_explicit_owner_authorization"
+}
