@@ -575,11 +575,17 @@
       },
       {
         "source": "/api/google-rating",
-        "function": "getGoogleRating"
+        "function": {
+          "functionId": "getGoogleRating",
+          "region": "us-central1"
+        }
       },
       {
         "source": "/robots.txt",
-        "function": "robots"
+        "function": {
+          "functionId": "robots",
+          "region": "us-central1"
+        }
       }
     ]
   },
