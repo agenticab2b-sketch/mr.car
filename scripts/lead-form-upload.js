@@ -31,7 +31,10 @@
       validation: 'Palun täitke kõik kohustuslikud väljad',
       error: 'Päringut ei õnnestunud saata. Proovige uuesti.',
       success: 'Aitäh! Päring on saadetud.',
-      sending: 'Saatmine...'
+      sending: 'Saatmine...',
+      securityLoading: 'Laadime turvakontrolli...',
+      securityRequired: 'Palun läbige turvakontroll ja proovige uuesti.',
+      securityUnavailable: 'Turvakontrolli ei õnnestunud laadida. Proovige uuesti või helistage +372 5646 1210.'
     },
     ru: {
       uploadLabel: 'Добавить фото или документ',
@@ -47,7 +50,10 @@
       validation: 'Необходимо заполнить выделенные поля',
       error: 'Не удалось отправить заявку. Попробуйте ещё раз.',
       success: 'Спасибо! Заявка отправлена.',
-      sending: 'Отправка...'
+      sending: 'Отправка...',
+      securityLoading: 'Загружаем проверку безопасности...',
+      securityRequired: 'Пройдите проверку безопасности и попробуйте ещё раз.',
+      securityUnavailable: 'Не удалось загрузить проверку безопасности. Попробуйте ещё раз или позвоните +372 5646 1210.'
     },
     en: {
       uploadLabel: 'Add photo or document',
@@ -63,7 +69,10 @@
       validation: 'Please fill in all required fields',
       error: 'Failed to send request. Please try again.',
       success: 'Thank you! Your request has been sent.',
-      sending: 'Sending...'
+      sending: 'Sending...',
+      securityLoading: 'Loading security check...',
+      securityRequired: 'Please complete the security check and try again.',
+      securityUnavailable: 'The security check could not be loaded. Please try again or call +372 5646 1210.'
     },
     fi: {
       uploadLabel: 'Lisää kuva tai asiakirja',
@@ -79,9 +88,111 @@
       validation: 'Täytä kaikki pakolliset kentät',
       error: 'Pyynnön lähettäminen epäonnistui. Yritä uudelleen.',
       success: 'Kiitos! Pyyntösi on lähetetty.',
-      sending: 'Lähetetään...'
+      sending: 'Lähetetään...',
+      securityLoading: 'Ladataan turvatarkistusta...',
+      securityRequired: 'Suorita turvatarkistus ja yritä uudelleen.',
+      securityUnavailable: 'Turvatarkistusta ei voitu ladata. Yritä uudelleen tai soita +372 5646 1210.'
     }
   };
+
+  let turnstileScriptPromise;
+  let turnstileConfigPromise;
+
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (turnstileScriptPromise) return turnstileScriptPromise;
+    turnstileScriptPromise = new Promise(function (resolve, reject) {
+      const script = document.createElement('script');
+      const timeout = window.setTimeout(failed, 15000);
+      function failed() {
+        window.clearTimeout(timeout);
+        script.remove();
+        reject(new Error('Turnstile unavailable'));
+      }
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.onload = function () {
+        window.clearTimeout(timeout);
+        if (window.turnstile) resolve(window.turnstile);
+        else failed();
+      };
+      script.onerror = failed;
+      document.head.appendChild(script);
+    }).catch(function (error) {
+      turnstileScriptPromise = null;
+      throw error;
+    });
+    return turnstileScriptPromise;
+  }
+
+  function loadTurnstileConfig() {
+    if (turnstileConfigPromise) return turnstileConfigPromise;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(function () { controller.abort(); }, 10000);
+    turnstileConfigPromise = fetch('/api/lead-config', { cache: 'no-store', signal: controller.signal })
+      .then(async function (response) {
+        if (!response.ok) throw new Error('Turnstile configuration unavailable');
+        const config = await response.json();
+        if (!/^[a-zA-Z0-9_-]{20,100}$/.test(config.siteKey || '')) throw new Error('Invalid site key');
+        return config;
+      }).catch(function (error) {
+        turnstileConfigPromise = null;
+        throw error;
+      }).finally(function () { window.clearTimeout(timeout); });
+    return turnstileConfigPromise;
+  }
+
+  function createTurnstileField(form, copy, language) {
+    const group = document.createElement('div');
+    group.className = 'form-group form-security';
+    const slot = document.createElement('div');
+    const status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    group.appendChild(slot);
+    group.appendChild(status);
+    const button = form.querySelector('button[type="submit"], input[type="submit"]');
+    if (button) button.parentNode.insertBefore(group, button);
+
+    let token = '';
+    let widgetId = null;
+    let initializing = null;
+    function ensureReady() {
+      if (widgetId !== null) return Promise.resolve();
+      if (initializing) return initializing;
+      status.textContent = copy.securityLoading;
+      initializing = Promise.all([loadTurnstile(), loadTurnstileConfig()])
+        .then(function (results) {
+          widgetId = results[0].render(slot, {
+            sitekey: results[1].siteKey,
+            action: 'lead',
+            language: language,
+            theme: 'light',
+            size: form.clientWidth < 300 ? 'compact' : 'flexible',
+            'response-field': false,
+            callback: function (value) { token = value; status.textContent = ''; },
+            'expired-callback': function () { token = ''; status.textContent = copy.securityRequired; },
+            'error-callback': function () { token = ''; status.textContent = copy.securityUnavailable; }
+          });
+        }).catch(function () {
+          status.textContent = copy.securityUnavailable;
+          throw new Error(copy.securityUnavailable);
+        }).finally(function () { initializing = null; });
+      return initializing;
+    }
+    ensureReady().catch(function () { /* The form displays the retry/fallback message. */ });
+    return {
+      ensureReady: ensureReady,
+      getToken: function () { return token; },
+      reset: function () {
+        token = '';
+        if (widgetId !== null && window.turnstile) {
+          status.textContent = copy.securityLoading;
+          window.turnstile.reset(widgetId);
+        }
+      }
+    };
+  }
 
   function getLanguage(form) {
     const value = String(form.querySelector('input[name="lang"]')?.value || document.documentElement.lang || 'et')
@@ -288,6 +399,8 @@
     addRequiredMarker(form, 'carNumber');
 
     const attachmentField = createAttachmentField(form, copy);
+    const security = createTurnstileField(form, copy, language);
+    let submitting = false;
 
     form.addEventListener('input', function (event) {
       if (event.target && event.target.classList) event.target.classList.remove('form-error');
@@ -297,7 +410,10 @@
       event.preventDefault();
       event.stopImmediatePropagation();
 
+      if (submitting) return;
       if (!validateRequired(form, copy)) return;
+      submitting = true;
+      let attemptedSubmission = false;
 
       const button = form.querySelector('button[type="submit"], input[type="submit"]');
       const originalHtml = button && button.tagName === 'BUTTON' ? button.innerHTML : null;
@@ -313,6 +429,13 @@
         const data = collectData(form);
         data.attachments = await serializeAttachments(attachmentField.input, copy);
         data.pageUrl = window.location.href;
+        await security.ensureReady();
+        const token = security.getToken();
+        if (!token) {
+          security.reset();
+          throw new Error(copy.securityRequired);
+        }
+        data['cf-turnstile-response'] = token;
 
         if (button) {
           if (button.tagName === 'BUTTON') button.textContent = copy.sending;
@@ -321,6 +444,7 @@
 
         const isPreview = FIREBASE_PREVIEW_HOST_RE.test(window.location.hostname);
         const endpoint = isPreview ? '/api/lead-preview' : '/api/lead';
+        attemptedSubmission = true;
         const response = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -345,6 +469,9 @@
               if (field) field.classList.add('form-error');
             });
           }
+          if (result?.type === 'security') {
+            throw new Error(result.code === 'turnstile-unavailable' ? copy.securityUnavailable : copy.securityRequired);
+          }
           throw new Error(copy.error);
         }
 
@@ -361,6 +488,8 @@
         const message = error && error.message && error.message !== 'Failed to fetch' ? error.message : copy.error;
         showMessage(message || copy.error, true);
       } finally {
+        if (attemptedSubmission) security.reset();
+        submitting = false;
         if (button) {
           button.disabled = false;
           if (button.tagName === 'BUTTON' && originalHtml !== null) button.innerHTML = originalHtml;
