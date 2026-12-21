@@ -37,6 +37,14 @@ Use these files as the working truth:
 
 If a document conflicts with the actual shipped site code or Firebase configuration, the code and config win until the docs are updated.
 
+## Enquiry form protection
+
+Enquiry form bot protection and its required configuration are documented in
+[`project-control/tasks/2026-12-21-turnstile-protection.md`](./project-control/tasks/2026-12-21-turnstile-protection.md).
+The public Turnstile key is configured through `functions/.env.mrcar-473416`;
+the secret is kept in Firebase Secret Manager. Both mail endpoints fail closed
+unless Cloudflare verifies the token, hostname and action.
+
 ## Important folders
 
 - `/` — default ET pages

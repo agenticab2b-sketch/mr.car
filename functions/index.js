@@ -1,6 +1,7 @@
 const { onRequest } = require("firebase-functions/v2/https");
 const axios = require("axios");
 const nodemailer = require("nodemailer");
+const { getTurnstileSiteKey, verifyTurnstile } = require("./lead-protection");
 
 // ─── Google Rating ────────────────────────────────────────────────────────────
 
@@ -133,7 +134,8 @@ function isAllowedHostname(hostname) {
     return false;
   }
 
-  return ALLOWED_EXACT_HOSTS.has(normalized) ||
+  return (process.env.FUNCTIONS_EMULATOR === "true" && ["localhost", "127.0.0.1"].includes(normalized)) ||
+    ALLOWED_EXACT_HOSTS.has(normalized) ||
     normalized.endsWith(".mrcar.ee") ||
     FIREBASE_HOST_RE.test(normalized);
 }
@@ -492,13 +494,27 @@ function buildCustomerEmail(lang, name, carNumber, email, phone, message) {
 
 // ─── Lead function ────────────────────────────────────────────────────────────
 
+// Only the public site key is exposed. The verification secret stays in Secret Manager.
+exports.leadConfig = onRequest({
+  cors: false,
+  region: "us-central1",
+  maxInstances: 2
+}, (req, res) => {
+  res.set("Cache-Control", "no-store");
+  if (req.method !== "GET") return res.status(405).send("Method Not Allowed");
+  if (!isAllowedHostname(getRequestHostname(req))) return res.status(403).json({ success: false });
+  const siteKey = getTurnstileSiteKey(process.env);
+  if (!siteKey) return res.status(503).json({ success: false, code: "turnstile-unavailable" });
+  return res.json({ siteKey });
+});
+
 exports.lead = onRequest({
   cors: false,
   // Keep the existing production function in place. Region migration is a
   // separate rollout from the attachment feature.
   region: "us-central1",
   maxInstances: 10,
-  secrets: ["SMTP_PASS"]
+  secrets: ["SMTP_PASS", "TURNSTILE_SECRET_KEY"]
 }, async (req, res) => {
 
   const fi = String(req.body?.lang || "").trim().toLowerCase() === "fi";
@@ -594,6 +610,23 @@ exports.lead = onRequest({
       type: "validation",
       message: replyCopy.validation,
       fields: invalidFields
+    });
+  }
+
+  // Authorize every accepted submission before creating an SMTP connection.
+  // Origin checks, hidden fields and browser validation do not replace Siteverify.
+  const verification = await verifyTurnstile({
+    token: body["cf-turnstile-response"],
+    hostname: host,
+    env: process.env,
+    http: axios
+  });
+  if (verification.status !== 200) {
+    console.log("Lead rejected:", verification.code);
+    return res.status(verification.status).json({
+      success: false,
+      type: "security",
+      code: verification.code
     });
   }
 
@@ -705,7 +738,7 @@ exports.leadPreview = onRequest({
   cors: false,
   region: "europe-west4",
   maxInstances: 2,
-  secrets: ["SMTP_PASS"]
+  secrets: ["SMTP_PASS", "TURNSTILE_SECRET_KEY"]
 }, async (req, res) => {
   const host = getRequestHostname(req);
   const originHost = getHostnameFromUrl(req.headers.origin);

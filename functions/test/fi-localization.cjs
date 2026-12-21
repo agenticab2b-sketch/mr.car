@@ -6,18 +6,19 @@ let ratingUrl = '';
 let failMail = false;
 const sandbox = {
   exports: {}, Buffer, URL, Date, console: {log(){},error(){}},
-  process: { env: { SMTP_PASS: 'test-only', GOOGLE_MAPS_API_KEY: 'test-only' } },
+  process: { env: { SMTP_PASS: 'test-only', GOOGLE_MAPS_API_KEY: 'test-only', TURNSTILE_SITE_KEY: '0x4AAAAAAA_site_key_for_unit_tests', TURNSTILE_SECRET_KEY: 'unit-test-secret' } },
   require(name) {
     if (name === 'firebase-functions/v2/https') return { onRequest: (_, handler) => handler };
     if (name === 'nodemailer') return { createTransport: () => ({ sendMail: async mail => { if (failMail) throw new Error('test failure'); mails.push(mail); } }) };
-    if (name === 'axios') return { get: async url => { ratingUrl = url; return {data:{status:'OK',result:{rating:4.7,user_ratings_total:103,reviews:[]}}}; } };
+    if (name === './lead-protection') return require('../lead-protection');
+    if (name === 'axios') return { post: async () => ({data:{success:true,hostname:'www.mrcar.ee',action:'lead'}}), get: async url => { ratingUrl = url; return {data:{status:'OK',result:{rating:4.7,user_ratings_total:103,reviews:[]}}}; } };
     throw new Error('Unexpected dependency: ' + name);
   }
 };
 vm.runInNewContext(fs.readFileSync(require('path').join(__dirname, '..', 'index.js'), 'utf8') + '\nexports.testCustomerEmail = buildCustomerEmail;', sandbox);
 const api = sandbox.exports;
 function request(body) {
-  return {method:'POST', headers:{host:'www.mrcar.ee',origin:'https://www.mrcar.ee',referer:'https://www.mrcar.ee/fi/yhteystiedot'},is:type=>type==='application/json',body};
+  return {method:'POST', headers:{host:'www.mrcar.ee',origin:'https://www.mrcar.ee',referer:'https://www.mrcar.ee/fi/yhteystiedot'},is:type=>type==='application/json',body:{'cf-turnstile-response':'unit-test-token',...body}};
 }
 function response() {
   return {code:200,body:null,status(code){this.code=code;return this;},type(){return this;},json(body){this.body=body;return this;},send(body){this.body=body;return this;}};

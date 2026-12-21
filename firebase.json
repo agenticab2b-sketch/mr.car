@@ -562,6 +562,13 @@
     ],
     "rewrites": [
       {
+        "source": "/api/lead-config",
+        "function": {
+          "functionId": "leadConfig",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "/api/lead-preview",
         "function": {
           "functionId": "leadPreview",

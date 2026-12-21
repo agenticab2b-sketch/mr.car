@@ -12,6 +12,13 @@ Record only decisions that affect future work.
 - Related task:
 ```
 
+## 2026-12-21 - Protect enquiry forms with Cloudflare Turnstile
+
+- Decision: use a Managed Turnstile widget for enquiry forms in every language. Every mail submission path must validate the token with Cloudflare and check the exact hostname and `lead` action before opening SMTP. Verification errors fail closed. Keep the verification secret in Firebase Secret Manager; official test keys are allowed only in the local emulator.
+- Why: reduce automated misuse of customer confirmation emails after Zone restricted outgoing mail and asked about form protection. The mailbox restriction's full cause is not established by the available logs.
+- Approved by: owner, instruction to implement the recommended protection on 21 December 2026. Development/testing remain local; CI and deployment require separate explicit instructions.
+- Related task: `project-control/tasks/2026-12-21-turnstile-protection.md`.
+
 ## 2026-03-21 - Use Git branches instead of direct main edits
 
 - Decision: all work happens in feature branches; nobody works directly in `main`.
