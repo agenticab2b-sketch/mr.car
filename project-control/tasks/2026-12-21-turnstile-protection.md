@@ -2,15 +2,15 @@
 
 ## Status
 
-release_in_progress — owner explicitly approved creation of the production widget and deployment to mrcar.ee in this conversation. CI is not requested; deployment uses the Firebase CLI from reviewed local main.
+done — owner approved the production widget and deployment; Firebase Functions and Hosting were published and checked on 21 December 2026. GitHub CI was not run.
 
 ## Owner
 
-Codex — branch `codex/turnstile-form-protection`.
+Codex — implementation prepared in `codex/turnstile-form-protection`; reviewed release committed on local `main` as required by the existing local Git hook. Release commit: `ab88396fa80ade15b48ed68d849d77167960f70f`.
 
 ## Reviewer
 
-Review required before merge for the form flow and Firebase routing.
+Local review completed for token validation, SMTP gating, secret handling, shared form initialization and Hosting routing. Owner approved publication.
 
 ## Goal
 
@@ -46,7 +46,7 @@ Owner instruction of 21 December 2026: implement the recommended Cloudflare Turn
 
 ## Activation state
 
-The owner explicitly approved creation of the production widget and deployment. Created Managed widget `Mr.Car website enquiry forms` for `mrcar.ee` and `www.mrcar.ee` (pre-clearance disabled). Its secret was transferred directly into Google Secret Manager for project `mrcar-473416`, secret `TURNSTILE_SECRET_KEY`, enabled version 1. The secret was not printed, committed or saved to a local plaintext file. The public site key is configured in the ignored `functions/.env.mrcar-473416`. Deployment and live acceptance are in progress. Mailbox credentials and restrictions are unchanged.
+The owner explicitly approved creation of the production widget and deployment. Created Managed widget `Mr.Car website enquiry forms` for `mrcar.ee` and `www.mrcar.ee` (pre-clearance disabled). Its secret was transferred directly into Google Secret Manager for project `mrcar-473416`, secret `TURNSTILE_SECRET_KEY`, enabled version 1. The secret was not printed, committed or saved to a local plaintext file. The public site key is configured in the ignored `functions/.env.mrcar-473416`. All three functions were published successfully: `lead` and `leadConfig` in `us-central1`, `leadPreview` in `europe-west4`. Firebase Hosting was then released successfully. Mailbox credentials and provider restrictions were not changed.
 
 ## Official references
 
@@ -56,3 +56,19 @@ The owner explicitly approved creation of the production widget and deployment. 
 - Official test keys: https://developers.cloudflare.com/turnstile/troubleshooting/testing/
 
 The official dummy key pair may be used only with `FUNCTIONS_EMULATOR=true`. Cloudflare's dummy response has hostname `example.com` and no action; the narrowly scoped emulator exception never applies with production keys. Real keys must use the exact hostname and `lead` action in every environment.
+
+## Production acceptance — 21 December 2026
+
+- Public config returns HTTP 200, only the public `siteKey`, and `Cache-Control: no-store`.
+- Live form JavaScript is byte-for-byte identical to the reviewed client (SHA-256 `0b54bca613528339f416dcd94862f72cf6cb2e5f9f78e322b720e795ea67092b`).
+- ET `/kontakt`, RU `/ru/kontakt`, EN `/en/contact` and FI `/fi/yhteystiedot` return HTTP 200 and reference that client version. The local coverage audit covers all 100 public form pages.
+- Validly structured requests without a token, with an invalid token and with the official dummy token each return HTTP 403 with a security rejection. These requests stop before creating an SMTP connection.
+- Chrome on the live RU form displayed the production Cloudflare green check and `Успешно`. No form was submitted in the browser, and no acceptance email was sent. SMTP delivery and Zone unblocking remain separate from this deployment.
+- Detailed local acceptance report: `C:/Users/bumbo/Документы/Ai/Tootukassa/Mr_Car/documents/2026-12-21-turnstile-deployment.json`.
+
+## Release notes
+
+- Initial combined deploy completed all three Function updates but Hosting finalization rejected a region mismatch caused by legacy function declarations. Actual deployed regions already matched the Hosting rewrites. A separate `firebase deploy --only hosting --project mrcar-473416 --non-interactive` completed successfully against those actual endpoints; no unrelated function was moved or redeployed.
+- Existing Git hooks permit commits only on main. The reviewed staged implementation and shared client were therefore committed on local main without bypassing the hooks.
+- No GitHub push or CI workflow was run.
+- A proposed secret-inspection command was rejected by automatic approval review because of the risk of logging the secret value. It was not executed. The enabled version was instead verified in the UI and with metadata-only `gcloud secrets versions list ... --format=table(name,state)`.
