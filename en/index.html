@@ -24,8 +24,8 @@
     <title>Auto Repair in Tallinn | Mr.Car Diagnostics & Service</title>
 
     <!-- Preload LCP Image -->
-    <link rel="preload" as="image" href="/pics/hero-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
-    <link rel="preload" as="image" href="/pics/hero-desktop.webp" media="(min-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/pics/hero-garage-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/pics/hero-garage-desktop.webp" media="(min-width: 768px)" fetchpriority="high">
     <!-- Font Loading -->
     <link rel="preload" href="/fonts/Inter-Black.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -317,6 +317,38 @@
     <link rel="manifest" href="/site.webmanifest">
     <link rel="shortcut icon" href="/favicon.ico">
     <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script>
+    <style id="hero-garage-css">
+        .hero__image img { animation: none; opacity: 1; object-position: 50% 50%; }
+        .hero__image video { object-position: 50% 50%; }
+        .hero__image picture { display: block; height: 100%; }
+        .hero-sound {
+            position: absolute; left: 24px; bottom: 24px; z-index: 2;
+            display: inline-flex; align-items: center; gap: 12px;
+            min-height: 48px; padding: 0 18px;
+            font: 700 0.75rem/1 var(--font-mono, monospace); letter-spacing: 0.08em; text-transform: uppercase;
+            color: #fff; background: rgba(17, 22, 37, 0.82); border: 1px solid #FFB000; border-radius: 0;
+            cursor: pointer; transition: background-color 0.2s, color 0.2s;
+        }
+        .hero-sound[hidden] { display: none; }
+        .hero-sound:hover, .hero-sound:focus-visible { background: #FFB000; color: #111625; }
+        .hero-sound:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        .hero-sound__bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+        .hero-sound__bars i { width: 3px; height: 4px; background: #FFB000; }
+        .hero-sound:hover i, .hero-sound:focus-visible i { background: #111625; }
+        .hero-sound[data-sound="on"] i { height: 14px; transform-origin: bottom; animation: hero-bars 0.7s ease-in-out infinite alternate; }
+        .hero-sound[data-sound="on"] i:nth-child(2) { animation-delay: -0.35s; }
+        .hero-sound[data-sound="on"] i:nth-child(3) { animation-delay: -0.55s; }
+        @keyframes hero-bars { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+        @media (max-width: 1024px) {
+            .hero .hero__image { height: auto; max-height: none; aspect-ratio: 1 / 1; }
+            .hero-sound { left: 16px; bottom: 16px; }
+        }
+        @media (min-width: 600px) and (max-width: 1024px) {
+            .hero .hero__image { aspect-ratio: 4 / 3; }
+            .hero__image img, .hero__image video { object-position: 50% 62%; }
+        }
+        @media (prefers-reduced-motion: reduce) { .hero-sound[data-sound="on"] i { animation: none; } }
+    </style>
 </head>
 
 <body><!-- Google Tag Manager (noscript) --><noscript><iframe
@@ -550,16 +582,14 @@
         <div class="hero__image">
             <!-- LCP Image — instant base layer, matches preload in <head> -->
             <picture>
-                <source media="(min-width: 768px)" srcset="/pics/hero-desktop.webp">
-                <img src="/pics/hero-mobile.webp" alt="Mr.Car auto repair in Tallinn — mechanic at work"
-                    fetchpriority="high" width="720" height="540">
+                <source media="(min-width: 768px)" srcset="/pics/hero-garage-desktop.webp">
+                <img src="/pics/hero-garage-mobile.webp" alt="Mr.Car workshop gate in Tallinn at night"
+                    fetchpriority="high" width="720" height="720">
             </picture>
             <!-- Video overlay — fades in when ready, no blocking -->
-            <video id="heroVideo" muted loop playsinline preload="none" poster="/pics/hero-mobile.webp"
-                aria-label="Cinematic close-up of a mechanic tightening a bolt with a ratchet wrench under the hood"
-                title="Mechanic working under the hood" oncanplay="this.style.opacity=1">
-                    <!-- sources load via JS purely to save LCP bandwidth -->
-                </video>
+            <video id="heroVideo" muted playsinline preload="none" poster="/pics/hero-garage-mobile.webp"
+                    aria-label="The Mr.Car workshop gate opens and a Chevrolet Tahoe starts up" oncanplay="this.style.opacity=1"></video>
+                <button type="button" class="hero-sound" id="heroSound" data-sound="off" hidden><span class="hero-sound__bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="hero-sound__text"></span></button>
         </div>
         <div class="hero__content reveal">
             <div class="hero__status" id="serviceStatus"><span class="hero__status-dot"></span><span
@@ -1525,24 +1555,7 @@
 
     </script>
 
-    <!-- Lazy load hero video after LCP to preserve mobile bandwidth -->
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            var v = document.getElementById("heroVideo");
-            if (v) {
-                v.poster = window.innerWidth < 768 ? '/pics/hero-mobile.webp' : '/pics/hero-desktop.webp';
-                var delay = window.innerWidth < 768 ? 3000 : 0;
-                setTimeout(function () {
-                    v.innerHTML = '<source src="/video/master_ratchet_vp9_crf28.webm" type="video/webm"><source src="/video/master_ratchet_h264_crf28.mp4" type="video/mp4">';
-                    v.load();
-                    var playPromise = v.play();
-                    if(playPromise !== undefined) {
-                        playPromise.catch(function(e) { });
-                    }
-                }, delay);
-            }
-        });
-    </script>
+    <script src="/scripts/hero-garage.js?v=1" defer></script>
   <script src="/scripts/lead-form-upload.js?v=2" defer></script>
 </body>
 
