@@ -24,8 +24,8 @@
     <title>Авторемонт в Таллинне | Mr.Car диагностика и сервис</title>
 
     <!-- Preload LCP Image -->
-    <link rel="preload" as="image" href="/pics/hero-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
-    <link rel="preload" as="image" href="/pics/hero-desktop.webp" media="(min-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/pics/hero-gate-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/pics/hero-gate-desktop.webp" media="(min-width: 768px)" fetchpriority="high">
     <!-- Font Loading -->
     <link rel="preload" href="/fonts/Inter-Black.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -568,14 +568,14 @@
         <div class="hero__image">
             <!-- LCP Image — instant base layer, matches preload in <head> -->
             <picture>
-                <source media="(min-width: 768px)" srcset="/pics/hero-desktop.webp">
-                <img src="/pics/hero-mobile.webp" alt="Mr.Car авторемонт в Таллинне — работа мастера"
+                <source media="(min-width: 768px)" srcset="/pics/hero-gate-desktop.webp">
+                <img src="/pics/hero-gate-mobile.webp" alt="Mr.Car авторемонт в Таллинне — ворота сервиса с логотипом"
                     fetchpriority="high" width="720" height="540">
             </picture>
             <!-- Video overlay — fades in when ready, no blocking -->
-            <video id="heroVideo" muted loop playsinline preload="none" poster="/pics/hero-mobile.webp"
-                aria-label="Cinematic close-up of a mechanic tightening a bolt with a ratchet wrench under the hood"
-                title="Mechanic working under the hood" oncanplay="this.style.opacity=1">
+            <video id="heroVideo" muted playsinline preload="none" poster="/pics/hero-gate-mobile.webp"
+                aria-label="Ворота с логотипом Mr.Car поднимаются, в мастерской загораются фары автомобиля"
+                title="Ворота автосервиса Mr.Car открываются" oncanplay="this.style.opacity=1">
                     <!-- sources load via JS purely to save LCP bandwidth -->
                 </video>
         </div>
@@ -1490,10 +1490,10 @@
         document.addEventListener("DOMContentLoaded", function () {
             var v = document.getElementById("heroVideo");
             if (v) {
-                v.poster = window.innerWidth < 768 ? '/pics/hero-mobile.webp' : '/pics/hero-desktop.webp';
+                v.poster = window.innerWidth < 768 ? '/pics/hero-gate-mobile.webp' : '/pics/hero-gate-desktop.webp';
                 var delay = window.innerWidth < 768 ? 3000 : 0;
                 setTimeout(function () {
-                    v.innerHTML = '<source src="/video/master_ratchet_vp9_crf28.webm" type="video/webm"><source src="/video/master_ratchet_h264_crf28.mp4" type="video/mp4">';
+                    v.innerHTML = '<source src="/video/hero_gate_vp9_crf28.webm" type="video/webm"><source src="/video/hero_gate_h264_crf28.mp4" type="video/mp4">';
                     v.load();
                     var playPromise = v.play();
                     if(playPromise !== undefined) {

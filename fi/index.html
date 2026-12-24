@@ -20,8 +20,8 @@
 <meta content="Mr.Car-autokorjaamo Tallinnassa. Diagnostiikka, rengastyöt, huolto sekä moottorin ja vaihteiston korjaus. Rehelliset hinnat ja takuu. Kopli 82a." name="description"/>
 <title>Autokorjaamo Tallinnassa | Mr.Car huolto ja diagnostiikka</title>
 <!-- Preload LCP Image -->
-<link as="image" fetchpriority="high" href="/pics/hero-mobile.webp" media="(max-width: 767px)" rel="preload"/>
-<link as="image" fetchpriority="high" href="/pics/hero-desktop.webp" media="(min-width: 768px)" rel="preload"/>
+<link as="image" fetchpriority="high" href="/pics/hero-gate-mobile.webp" media="(max-width: 767px)" rel="preload"/>
+<link as="image" fetchpriority="high" href="/pics/hero-gate-desktop.webp" media="(min-width: 768px)" rel="preload"/>
 <!-- Font Loading -->
 <link as="font" crossorigin="" href="/fonts/Inter-Black.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fonts/Inter-Regular.woff2" rel="preload" type="font/woff2"/>
@@ -627,11 +627,11 @@
 <div class="hero__image">
 <!-- LCP Image — instant base layer, matches preload in <head> -->
 <picture>
-<source media="(min-width: 768px)" srcset="/pics/hero-desktop.webp"/>
-<img alt="Mr.Car-autokorjaamo Tallinnassa – asentaja työssään" fetchpriority="high" height="540" src="/pics/hero-mobile.webp" width="720"/>
+<source media="(min-width: 768px)" srcset="/pics/hero-gate-desktop.webp"/>
+<img alt="Mr.Car-autokorjaamo Tallinnassa – korjaamon ovi ja logo" fetchpriority="high" height="540" src="/pics/hero-gate-mobile.webp" width="720"/>
 </picture>
 <!-- Video overlay — fades in when ready, no blocking -->
-<video aria-label="Lähikuva asentajasta kiristämässä pulttia räikkäavaimella auton moottoritilassa" id="heroVideo" loop="" muted="" oncanplay="this.style.opacity=1" playsinline="" poster="/pics/hero-mobile.webp" preload="none" title="Asentaja työskentelee auton moottoritilassa">
+<video aria-label="Mr.Car-logolla varustettu ovi nousee, ja korjaamossa olevan auton valot syttyvät" id="heroVideo" muted="" oncanplay="this.style.opacity=1" playsinline="" poster="/pics/hero-gate-mobile.webp" preload="none" title="Mr.Car-korjaamon ovi avautuu">
 <!-- sources load via JS purely to save LCP bandwidth -->
 </video>
 </div>
@@ -1416,10 +1416,10 @@ reviewsGrid.innerHTML = reviewsHtml;
         document.addEventListener("DOMContentLoaded", function () {
             var v = document.getElementById("heroVideo");
             if (v) {
-                v.poster = window.innerWidth < 768 ? '/pics/hero-mobile.webp' : '/pics/hero-desktop.webp';
+                v.poster = window.innerWidth < 768 ? '/pics/hero-gate-mobile.webp' : '/pics/hero-gate-desktop.webp';
                 var delay = window.innerWidth < 768 ? 3000 : 0;
                 setTimeout(function () {
-                    v.innerHTML = '<source src="/video/master_ratchet_vp9_crf28.webm" type="video/webm"><source src="/video/master_ratchet_h264_crf28.mp4" type="video/mp4">';
+                    v.innerHTML = '<source src="/video/hero_gate_vp9_crf28.webm" type="video/webm"><source src="/video/hero_gate_h264_crf28.mp4" type="video/mp4">';
                     v.load();
                     var playPromise = v.play();
                     if(playPromise !== undefined) {

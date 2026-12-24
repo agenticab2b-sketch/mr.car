@@ -12543,24 +12543,24 @@
   },
   {
     "id": "fi1497",
-    "source": "Mr.Car авторемонт в Таллинне — работа мастера",
-    "target": "Mr.Car-autokorjaamo Tallinnassa – asentaja työssään",
+    "source": "Mr.Car авторемонт в Таллинне — ворота сервиса с логотипом",
+    "target": "Mr.Car-autokorjaamo Tallinnassa – korjaamon ovi ja logo",
     "contexts": [
       "home:alt"
     ]
   },
   {
     "id": "fi1498",
-    "source": "Mechanic working under the hood",
-    "target": "Asentaja työskentelee auton moottoritilassa",
+    "source": "Ворота автосервиса Mr.Car открываются",
+    "target": "Mr.Car-korjaamon ovi avautuu",
     "contexts": [
       "home:title"
     ]
   },
   {
     "id": "fi1499",
-    "source": "Cinematic close-up of a mechanic tightening a bolt with a ratchet wrench under the hood",
-    "target": "Lähikuva asentajasta kiristämässä pulttia räikkäavaimella auton moottoritilassa",
+    "source": "Ворота с логотипом Mr.Car поднимаются, в мастерской загораются фары автомобиля",
+    "target": "Mr.Car-logolla varustettu ovi nousee, ja korjaamossa olevan auton valot syttyvät",
     "contexts": [
       "home:aria-label"
     ]
