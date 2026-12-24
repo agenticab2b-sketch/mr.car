@@ -1940,7 +1940,7 @@ function ensureOpenGraphTags(html) {
   }
 
   if (!/property=["']og:image["']/i.test(html)) {
-    missing.push(`<meta property="og:image" content="${PROD_ORIGIN}/og-image.jpg">`);
+    missing.push(`<meta property="og:image" content="${PROD_ORIGIN}/og/mrcar-gate.jpg">`);
   }
 
   if (missing.length === 0) return html;
@@ -1972,7 +1972,7 @@ function ensureTwitterCards(html) {
   }
 
   if (!/name=["']twitter:image["']/i.test(html)) {
-    const image = getMetaContent(html, 'property', 'og:image') || `${PROD_ORIGIN}/og-image.jpg`;
+    const image = getMetaContent(html, 'property', 'og:image') || `${PROD_ORIGIN}/og/mrcar-gate.jpg`;
     if (image) missing.push(`<meta name="twitter:image" content="${esc(image)}">`);
   }
 
