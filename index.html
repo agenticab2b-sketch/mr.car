@@ -133,6 +133,83 @@
             transition: opacity 0.6s ease-in;
         }
 
+        .hero__sound {
+            position: absolute;
+            right: 16px;
+            bottom: 16px;
+            z-index: 2;
+            width: 48px;
+            height: 48px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(17, 22, 37, 0.8);
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .hero__sound[hidden] {
+            display: none;
+        }
+
+        .hero__sound:hover {
+            border-color: #ffb000;
+            color: #ffb000;
+        }
+
+        .hero__sound:focus-visible {
+            outline: 2px solid #ffb000;
+            outline-offset: 2px;
+        }
+
+        .hero__sound svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .hero__sound[aria-pressed="true"] .hero__sound-off,
+        .hero__sound[aria-pressed="false"] .hero__sound-on {
+            display: none;
+        }
+
+        /* Desktop: header (up to 72px) + hero fit one screen. #hero outranks style.css. */
+        @media (min-width: 1025px) {
+            #hero {
+                min-height: calc(100vh - 72px);
+                min-height: calc(100svh - 72px);
+            }
+
+            /* Out of flow, so the square poster cannot stretch the hero */
+            #hero .hero__image img {
+                position: absolute;
+                inset: 0;
+            }
+
+            #hero .hero__image img,
+            #hero .hero__image video {
+                object-position: 50% 30%;
+            }
+        }
+
+        @media (min-width: 1025px) and (max-height: 820px) {
+            #hero .hero__content {
+                padding-top: 24px;
+                padding-bottom: 24px;
+            }
+
+            #hero .hero__status,
+            #hero .hero__title,
+            #hero .hero__underline {
+                margin-bottom: 16px;
+            }
+
+            #hero .hero__description {
+                margin-bottom: 24px;
+            }
+        }
+
         .hero__content {
             padding: 48px var(--container-padding);
             display: flex;
@@ -593,6 +670,10 @@
                     title="Mr.Car töökoja uks avaneb" oncanplay="this.style.opacity=1">
                     <!-- sources load via JS purely to save LCP bandwidth -->
                 </video>
+<button type="button" class="hero__sound" id="heroSound" aria-label="Video heli" aria-pressed="false" hidden>
+<svg class="hero__sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+<svg class="hero__sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+</button>
             </div>
             <div class="hero__content reveal">
                 <div class="hero__status" id="serviceStatus" aria-hidden="true">
@@ -1793,12 +1874,34 @@
             if (v) {
                 v.poster = window.innerWidth < 768 ? '/pics/hero-gate-mobile.webp' : '/pics/hero-gate-desktop.webp';
                 var delay = window.innerWidth < 768 ? 3000 : 0;
+                var sound = document.getElementById("heroSound");
+                var syncSound = function () { sound.setAttribute("aria-pressed", String(!v.muted)); };
+                v.addEventListener("volumechange", syncSound);
+                v.addEventListener("playing", function () { syncSound(); sound.hidden = false; });
+                // The last frame stays; turning sound on again replays the clip
+                v.addEventListener("ended", function () { v.muted = true; });
+                sound.addEventListener("click", function () {
+                    v.muted = !v.muted;
+                    if (!v.muted && (v.ended || v.paused)) {
+                        if (v.ended) v.currentTime = 0;
+                        var replay = v.play();
+                        if (replay !== undefined) replay.catch(function () { v.muted = true; });
+                    }
+                });
                 setTimeout(function () {
-                    v.innerHTML = '<source src="/video/hero_gate_vp9_crf28.webm" type="video/webm"><source src="/video/hero_gate_h264_crf28.mp4" type="video/mp4">';
+                    v.innerHTML = '<source src="/video/hero_gate_sound_vp9_crf28.webm" type="video/webm"><source src="/video/hero_gate_sound_h264_crf28.mp4" type="video/mp4">';
                     v.load();
+                    v.volume = 0.6;
+                    // Start with sound where the browser allows it, otherwise muted
+                    v.muted = false;
                     var playPromise = v.play();
-                    if(playPromise !== undefined) {
-                        playPromise.catch(function(e) { });
+                    if (playPromise !== undefined) {
+                        playPromise.catch(function (e) {
+                            if (e.name !== 'NotAllowedError') return;
+                            v.muted = true;
+                            var mutedPromise = v.play();
+                            if (mutedPromise !== undefined) mutedPromise.catch(function () { });
+                        });
                     }
                 }, delay);
             }

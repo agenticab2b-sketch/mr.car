@@ -26149,5 +26149,13 @@
     "contexts": [
       "webasto:javascript"
     ]
+  },
+  {
+    "id": "fi3142",
+    "source": "Звук видео",
+    "target": "Videon ääni",
+    "contexts": [
+      "home:aria-label"
+    ]
   }
 ]
