@@ -165,7 +165,9 @@ const LANGS = [
       privacy: 'Privaatsuspoliitika',
       privacyHref: '/privaatsus',
       terms: 'Üldtingimused',
-      termsHref: '/tingimused'
+      termsHref: '/tingimused',
+      credit: 'Kodulehe loomine ja haldus:',
+      creditPitch: 'Kodulehed, mis toovad kliente'
     }
   },
   {
@@ -253,7 +255,9 @@ const LANGS = [
       privacy: 'Политика конфиденциальности',
       privacyHref: '/ru/privaatsus',
       terms: 'Условия',
-      termsHref: '/ru/tingimused'
+      termsHref: '/ru/tingimused',
+      credit: 'Сайт создан и ведётся',
+      creditPitch: 'Сайты, которые приводят клиентов'
     }
   },
   {
@@ -341,7 +345,9 @@ const LANGS = [
       privacy: 'Privacy Policy',
       privacyHref: '/privaatsus',
       terms: 'Terms & Conditions',
-      termsHref: '/en/tingimused'
+      termsHref: '/en/tingimused',
+      credit: 'Website built and managed by',
+      creditPitch: 'Websites that bring in customers'
     }
   },
 ];
@@ -1250,7 +1256,10 @@ function buildFooter(cfg) {
       <span>© 2026 Mr.Car Autoremont Tallinn</span>
       <a href="${esc(cfg.footer.termsHref)}">${esc(cfg.footer.terms)}</a>
       <a href="${esc(cfg.footer.privacyHref)}">${esc(cfg.footer.privacy)}</a>
-      <span>Designed by <a href="https://agentica.ee" target="_blank" rel="noopener">Agentica</a></span>
+    </div>
+    <div class="footer__credit site-container">
+      <span class="footer__credit-by">${esc(cfg.footer.credit)} <a href="https://agentica.ee" target="_blank" rel="noopener">Agentica</a></span>
+      <span class="footer__credit-pitch">${esc(cfg.footer.creditPitch)}</span>
     </div>
   </footer>`;
 }

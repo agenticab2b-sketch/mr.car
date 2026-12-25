@@ -2500,6 +2500,51 @@ a[href^="mailto:"]:not(.navbar__phone):hover {
     color: var(--accent-primary);
 }
 
+/* Site author credit: the link covers the whole strip, its text stays "Agentica" */
+.footer__credit {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm) var(--space-lg);
+    margin-top: var(--space-md);
+    padding: var(--space-md) 72px var(--space-md) var(--space-xl); /* right side clears .fab-contact */
+    border: var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.footer__credit a {
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 1rem;
+    transition: color var(--transition-fast);
+}
+
+.footer__credit a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.footer__credit-pitch::after {
+    content: "\2197" / "";
+    margin-left: var(--space-sm);
+    color: var(--accent-primary);
+}
+
+.footer__credit:hover {
+    border-color: var(--accent-primary);
+    background-color: var(--bg-surface);
+}
+
+.footer__credit:hover a {
+    color: var(--accent-primary);
+}
+
 /* ============================================================
    17. RESPONSIVE
    ============================================================ */
@@ -2790,6 +2835,12 @@ a[href^="mailto:"]:not(.navbar__phone):hover {
     .footer__bottom {
         flex-direction: column;
         gap: var(--space-md);
+        text-align: center;
+    }
+
+    .footer__credit {
+        flex-direction: column;
+        padding: var(--space-md);
         text-align: center;
     }
 }
