@@ -118,6 +118,8 @@
     "privacy": "Tietosuojaseloste",
     "privacyHref": "/fi/tietosuoja",
     "terms": "Yleiset ehdot",
-    "termsHref": "/fi/ehdot"
+    "termsHref": "/fi/ehdot",
+    "credit": "Sivuston toteutus ja ylläpito:",
+    "creditPitch": "Verkkosivut, jotka tuovat asiakkaita"
   }
 }
